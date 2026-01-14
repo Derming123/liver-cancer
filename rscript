@@ -1,0 +1,1972 @@
+setwd('D:/Intrahepatic_cholangiocarcinoma_matrix/nature/')
+library(Seurat)
+batch.color <-c("#A6CEE3",  '#DC9A15','#643576')
+sample.color <- c('#A9A9C5','#CAC6B9','#B38A8E','#4D828E','#ED8415','#4A8269','#A4CD78','#A4CD78','#EF9196','#EAC326','#69BCB9','#3D599D','#BB4393',
+                  '#643576','#E83F2F','#3D2F30','#305E7A')
+
+
+seurat_ob <- SetIdent(pbmc2,value = "cluster")
+
+circ_data <- prepare_circlize_data(seurat_ob,  scale = 0.8 )
+set.seed(666)
+cluster_colors<-rand_color(length(names(table(seurat_ob$seurat_clusters))))
+celltype_colors<-rand_color(length(names(table(seurat_ob$cluster))))
+rep_colors<-rand_color(length(names(table(seurat_ob$orig.ident))))
+
+plot_circlize(circ_data,do.label = T, pt.size = 0.3, col.use = celltype_colors,
+              bg.color = 'white', kde2d.n = 200, repel = T)
+
+
+plot_circlize(circ_data,do.label = T, pt.size = 0.3, 
+              col.use = celltype_colors ,
+              bg.color = '#F9F1E1', 
+              kde2d.n = 200, 
+              repel = T, 
+              label.cex = 0.8)
+add_track(circ_data, group = "seurat_clusters", 
+          colors = cluster_colors, track_num = 2) 
+add_track(circ_data, group = "orig.ident",colors = rep_colors, track_num = 3)
+###????示??5
+ggplot(df,aes(MIRcor,METcor)) + 
+  geom_point(col='#5462b0',alpha=0.6,size=2) +
+  geom_smooth(method=lm, se=T,na.rm=T, fullrange=T,size=2,col='#F39B7F99') +
+  theme_bw(base_rect_size = 1.5)+
+  #theme_bw()+
+  #theme_classic()+
+  ggtitle(label = 'Correlation')+
+  annotate('text',label='r = 0.860  p < 0.001 ',x =200,y=910,
+           hjust=0,size=6,fontface = 'italic',color='grey20')+
+  theme(axis.text = element_text(size = 12,colour = 'black'),
+        axis.title = element_text(size = 15,colour = 'darkred',face = 'bold'),
+        axis.ticks = element_line(size=1),
+        plot.title = element_text(size=15,hjust=0.5),
+        panel.grid.major = element_line(color = "#cacfd2", linetype = "dashed"),
+        panel.background = element_rect(fill='#f5f3eb'))+
+  labs(y = 'Frequency (METcor)', x = 'Frequeny (MIRcor)') +
+  geom_rug(col='#092072',alpha=0.6,size=0.1,sides = 'tr') 
+FeaturePlot(myeloid,features =c('FOLR2','TREM2','SPP1','CADM1'),cols = c('#A6CEE3','#B2DF8A','#FB9A99','#E31A1C'))
+healthy1_cd45.data <- Read10X(data.dir = './healthy1_cd45+/')
+colnames(x = healthy1_cd45.data) <- paste('healthy1_cd45+', colnames(x = healthy1_cd45.data), sep = '_')
+healthy1_cd45 <- CreateSeuratObject(healthy1_cd45.data,min.cells = 10,min.features = 300,project = 'healthy1_cd45+')
+
+healthy1_cd45_A.data <- Read10X(data.dir = './healthy1_cd45-A/')
+colnames(x = healthy1_cd45_A.data) <- paste('healthy1_cd45A', colnames(x = healthy1_cd45_A.data), sep = '_')
+healthy1_cd45A <- CreateSeuratObject(healthy1_cd45_A.data,min.cells = 10,min.features = 300,project = 'healthy1_cd45-A')
+
+healthy1_cd45_B.data <- Read10X(data.dir = './healthy1_cd45-B/')
+colnames(x = healthy1_cd45_B.data) <- paste('healthy1_cd45B', colnames(x = healthy1_cd45_B.data), sep = '_')
+healthy1_cd45B <- CreateSeuratObject(healthy1_cd45_B.data,min.cells = 10,min.features = 300,project = 'healthy1_cd45-B')
+
+
+healthy3_cd45.data <- Read10X(data.dir = './healthy3_cd45+/')
+colnames(x = healthy3_cd45.data) <- paste('healthy3_cd45+', colnames(x = healthy3_cd45.data), sep = '_')
+healthy3_cd45 <- CreateSeuratObject(healthy3_cd45.data,min.cells = 10,min.features = 300,project = 'healthy3_cd45+')
+
+healthy3_cd45_A.data <- Read10X(data.dir = './healthy3_cd45-A/')
+colnames(x = healthy3_cd45_A.data) <- paste('healthy3_cd45A', colnames(x = healthy3_cd45_A.data), sep = '_')
+healthy3_cd45A <- CreateSeuratObject(healthy3_cd45_A.data,min.cells = 10,min.features = 300,project = 'healthy3_cd45-A')
+
+healthy3_cd45_B.data <- Read10X(data.dir = './healthy3_cd45-B/')
+colnames(x = healthy3_cd45_B.data) <- paste('healthy3_cd45B', colnames(x = healthy3_cd45_B.data), sep = '_')
+healthy3_cd45B <- CreateSeuratObject(healthy3_cd45_B.data,min.cells = 10,min.features = 300,project = 'healthy3_cd45-B')
+
+
+healthy2_cd45.data <- Read10X(data.dir = './healthy2_cd45+/')
+colnames(x = healthy2_cd45.data) <- paste('healthy2_cd45+', colnames(x = healthy2_cd45.data), sep = '_')
+healthy2_cd45 <- CreateSeuratObject(healthy2_cd45.data,min.cells = 10,min.features = 300,project = 'healthy2_cd45+')
+
+healthy2_cd45_A.data <- Read10X(data.dir = './healthy2_cd45-/')
+colnames(x = healthy2_cd45_A.data) <- paste('healthy2_cd45A', colnames(x = healthy2_cd45_A.data), sep = '_')
+healthy2_cd45A <- CreateSeuratObject(healthy2_cd45_A.data,min.cells = 10,min.features = 300,project = 'healthy2_cd45-')
+
+
+healthy4_cd45.data <- Read10X(data.dir = './healthy4_cd45+/')
+colnames(x = healthy4_cd45.data) <- paste('healthy4_cd45+', colnames(x = healthy4_cd45.data), sep = '_')
+healthy4_cd45 <- CreateSeuratObject(healthy4_cd45.data,min.cells = 10,min.features = 300,project = 'healthy4_cd45+')
+
+healthy4_cd45_A.data <- Read10X(data.dir = './healthy4_cd45-/')
+colnames(x = healthy4_cd45_A.data) <- paste('healthy4_cd45A', colnames(x = healthy4_cd45_A.data), sep = '_')
+healthy4_cd45A <- CreateSeuratObject(healthy4_cd45_A.data,min.cells = 10,min.features = 300,project = 'healthy4_cd45-')
+
+healthy5_cd45.data <- Read10X(data.dir = './healthy5_cd45+/')
+colnames(x = healthy5_cd45.data) <- paste('healthy5_cd45+', colnames(x = healthy5_cd45.data), sep = '_')
+healthy5_cd45 <- CreateSeuratObject(healthy5_cd45.data,min.cells = 10,min.features = 300,project = 'healthy5_cd45+')
+
+healthy <- merge(healthy1_cd45,c(healthy1_cd45A,healthy1_cd45B,healthy2_cd45,healthy2_cd45A,healthy3_cd45,healthy3_cd45A,healthy3_cd45B,healthy4_cd45,healthy4_cd45A,healthy5_cd45))
+healthy[["percent.mt"]] <- PercentageFeatureSet(healthy, pattern = "^MT-")
+healthy <- subset(healthy, subset = nFeature_RNA > 300 & nFeature_RNA < 6000 & percent.mt <30)
+
+
+pbmc.17T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/17T/filtered_gene_bc_matrices/hg19/')
+colnames(x = pbmc.17T.data) <- paste('pbmc.17T', colnames(x = pbmc.17T.data), sep = '_')
+pbmc.17T<- CreateSeuratObject(counts  =pbmc.17T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.17T') 
+
+pbmc.18T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/18T/filtered_gene_bc_matrices/hg19/')
+colnames(x = pbmc.18T.data) <- paste('pbmc.18T', colnames(x = pbmc.18T.data), sep = '_')
+pbmc.18T<- CreateSeuratObject(counts  =pbmc.18T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.18T') 
+
+pbmc.20T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/20T/filtered_gene_bc_matrices/hg19/')
+colnames(x = pbmc.20T.data) <- paste('pbmc.20T', colnames(x = pbmc.20T.data), sep = '_')
+pbmc.20T<- CreateSeuratObject(counts  =pbmc.20T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.20T') 
+
+pbmc.21T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/21T/filtered_gene_bc_matrices/hg19/')
+colnames(x = pbmc.21T.data) <- paste('pbmc.21T', colnames(x = pbmc.21T.data), sep = '_')
+pbmc.21T<- CreateSeuratObject(counts  =pbmc.21T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.21T') 
+
+pbmc.23T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/23T/raw_gene_bc_matrices/hg19/')
+colnames(x = pbmc.23T.data) <- paste('pbmc.23T', colnames(x = pbmc.23T.data), sep = '_')
+pbmc.23T<- CreateSeuratObject(counts  =pbmc.23T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.23T') 
+
+pbmc.24T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/24T/raw_gene_bc_matrices/hg19/')
+colnames(x = pbmc.24T.data) <- paste('pbmc.24T', colnames(x = pbmc.24T.data), sep = '_')
+pbmc.24T<- CreateSeuratObject(counts  =pbmc.24T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.24T') 
+
+pbmc.24F.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/24TF/raw_gene_bc_matrices/hg19/')
+colnames(x = pbmc.24F.data) <- paste('pbmc.24F', colnames(x = pbmc.24F.data), sep = '_')
+pbmc.24F<- CreateSeuratObject(counts  =pbmc.24F.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.24F') 
+
+pbmc.25T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/25T/raw_gene_bc_matrices/hg19/')
+colnames(x = pbmc.25T.data) <- paste('pbmc.25T', colnames(x = pbmc.25T.data), sep = '_')
+pbmc.25T<- CreateSeuratObject(counts  =pbmc.25T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.25T')
+
+pbmc.51T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/FACS/51TMIX/filtered_feature_bc_matrix/')
+colnames(x = pbmc.51T.data) <- paste('pbmc.51T', colnames(x = pbmc.51T.data), sep = '_')
+pbmc.51T<- CreateSeuratObject(counts  =pbmc.51T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.51T') 
+
+pbmc.52T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/ALL/52T/filtered_feature_bc_matrix/')
+colnames(x = pbmc.52T.data) <- paste('pbmc.52T', colnames(x = pbmc.52T.data), sep = '_')
+pbmc.52T<- CreateSeuratObject(counts  =pbmc.52T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.52T')
+
+pbmc.53T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/ALL/53TMIX/filtered_feature_bc_matrix/')
+colnames(x = pbmc.53T.data) <- paste('pbmc.53T', colnames(x = pbmc.53T.data), sep = '_')
+pbmc.53T<- CreateSeuratObject(counts  =pbmc.53T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.53T')
+
+pbmc.54T.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/ALL/53TS54/filtered_feature_bc_matrix/')
+colnames(x = pbmc.54T.data) <- paste('pbmc.54T', colnames(x = pbmc.54T.data), sep = '_')
+pbmc.54T<- CreateSeuratObject(counts  =pbmc.54T.data, 
+                              min.cells = 10, min.features = 300,project = 'pbmc.54T')
+
+pbmc.60TS.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/FACS/60TS/outs/filtered_feature_bc_matrix/')
+colnames(x = pbmc.60TS.data) <- paste('pbmc.60TS', colnames(x = pbmc.60TS.data), sep = '_')
+pbmc.60TS<- CreateSeuratObject(counts  =pbmc.60TS.data, 
+                               min.cells = 10, min.features = 300,project = 'pbmc.60TS')
+
+pbmc.61TS.data <- Read10X('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/FACS/61TS/outs/filtered_feature_bc_matrix/')
+colnames(x = pbmc.61TS.data) <- paste('pbmc.61TS', colnames(x = pbmc.61TS.data), sep = '_')
+pbmc.61TS<- CreateSeuratObject(counts  =pbmc.61TS.data, 
+                               min.cells = 10, min.features = 300,project = 'pbmc.61TS')
+
+
+pbmc_18N.data <- Read10X(data.dir="D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/18N/filtered_gene_bc_matrices/hg19/")
+colnames(x = pbmc_18N.data) <- paste('18N', colnames(x = pbmc_18N.data), sep = '_')
+pbmc_18N<- CreateSeuratObject(counts = pbmc_18N.data, 
+                              min.cells = 10,  min.features= 300, 
+                              project = "18N")
+
+pbmc_23N.data <- Read10X(data.dir="D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/23N/filtered_gene_bc_matrices/hg19/")
+colnames(x = pbmc_23N.data) <- paste('23N', colnames(x = pbmc_23N.data), sep = '_')
+pbmc_23N<- CreateSeuratObject(counts = pbmc_23N.data, 
+                              min.cells = 10,  min.features= 300, 
+                              project = "23N")
+
+
+pbmc_25N.data <- Read10X(data.dir="D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/25N/filtered_gene_bc_matrices/hg19/")
+colnames(x = pbmc_25N.data) <- paste('25N', colnames(x = pbmc_25N.data), sep = '_')
+pbmc_25N<- CreateSeuratObject(counts = pbmc_25N.data, 
+                              min.cells = 10,  min.features= 300, 
+                              project = "25N")
+
+pbmc <- merge(healthy,c(pbmc.17T,pbmc.18T,pbmc.20T,pbmc.21T,pbmc.23T,pbmc.24T,pbmc.24F,pbmc.25T,pbmc.51T,pbmc.52T,pbmc.53T,pbmc.54T,pbmc.60TS,pbmc.61TS))
+save(file = './mye_HCC_ICC_normal.Rds',pbmc)
+healthy <- merge(pbmc_18N,c(pbmc_23N,pbmc_25N))
+
+
+
+healthy[["percent.mt"]] <- PercentageFeatureSet(healthy, pattern = "^MT-")
+percent.CD <- pmax(healthy@assays$RNA@data["CD3D", ],healthy@assays$RNA@data["CD79A", ])/Matrix::colSums(healthy@assays$RNA@data[c("CD3D","CD79A"), ])
+percent.CD[is.na(percent.CD)] <- 1
+percent.CD[(healthy@assays$RNA@data["CD3D", ] < 2) & (healthy@assays$RNA@data["CD79A", ] < 2)] <- 1
+healthy <- AddMetaData(object = healthy, metadata = percent.CD, col.name = "percent.CD")
+
+percent.BD <- pmax(healthy@assays$RNA@data["CD3D", ],healthy@assays$RNA@data["KRT18", ])/Matrix::colSums(healthy@assays$RNA@data[c("CD3D","KRT18"), ])
+percent.BD[is.na(percent.BD)] <- 1
+percent.BD[(healthy@assays$RNA@data["CD3D", ] < 2) & (healthy@assays$RNA@data["KRT18", ] < 2)] <- 1
+healthy <- AddMetaData(object = healthy, metadata = percent.BD, col.name = "percent.BD")
+
+percent.DD <- pmax(healthy@assays$RNA@data["EMCN", ],healthy@assays$RNA@data["KRT18", ])/Matrix::colSums(healthy@assays$RNA@data[c("EMCN","KRT18"), ])
+percent.DD[is.na(percent.DD)] <- 1
+percent.DD[(healthy@assays$RNA@data["EMCN", ] < 2) & (healthy@assays$RNA@data["KRT18", ] < 2)] <- 1
+healthy <- AddMetaData(object = healthy, metadata = percent.DD, col.name = "percent.DD")
+
+percent.ED <- pmax(healthy@assays$RNA@data["CD68", ],healthy@assays$RNA@data["KRT18", ])/Matrix::colSums(healthy@assays$RNA@data[c("CD68","KRT18"), ])
+percent.ED[is.na(percent.ED)] <- 1
+percent.ED[(healthy@assays$RNA@data["CD68", ] < 2) & (healthy@assays$RNA@data["KRT18", ] < 2)] <- 1
+healthy <- AddMetaData(object = healthy, metadata = percent.ED, col.name = "percent.ED")
+
+percent.FD <- pmax(healthy@assays$RNA@data["CD68", ],healthy@assays$RNA@data["EMCN", ])/Matrix::colSums(healthy@assays$RNA@data[c("CD68","EMCN"), ])
+percent.FD[is.na(percent.FD)] <- 1
+percent.FD[(healthy@assays$RNA@data["CD68", ] < 2) & (healthy@assays$RNA@data["EMCN", ] < 2)] <- 1
+
+
+percent.AD <- pmax(healthy@assays$RNA@data["PTPRC", ],healthy@assays$RNA@data["KRT19", ])/Matrix::colSums(healthy@assays$RNA@data[c("PTPRC","KRT19"), ])
+percent.AD[is.na(percent.AD)] <- 1
+percent.AD[(healthy@assays$RNA@data["PTPRC", ] < 2) & (healthy@assays$RNA@data["KRT19", ] < 2)] <- 1
+healthy <- AddMetaData(object = healthy, metadata = percent.AD, col.name = "percent.AD")
+
+percent.GD <- pmax(healthy@assays$RNA@data["PTPRC", ],healthy@assays$RNA@data["ALB", ])/Matrix::colSums(healthy@assays$RNA@data[c("PTPRC","ALB"), ])
+percent.GD[is.na(percent.GD)] <- 1
+percent.GD[(healthy@assays$RNA@data["PTPRC", ] < 2) & (healthy@assays$RNA@data["ALB", ] < 2)] <- 1
+healthy <- AddMetaData(object = healthy, metadata = percent.GD, col.name = "percent.GD")
+
+healthy <- AddMetaData(object = healthy, metadata = percent.FD, col.name = "percent.FD")
+VlnPlot(healthy,features = c('percent.CD','percent.DD','percent.BD','percent.ED','percent.FD','percent.mt','percent.GD','percent.AD'),ncol = 4,pt.size = 0)
+healthy <-  subset(healthy,percent.ED > 0.9 & percent.CD > 0.90 & percent.BD > 0.9 & percent.DD > 0.9 & percent.FD > 0.9 & percent.AD > 0.9 & percent.GD > 0.9 & nFeature_RNA > 300 & nFeature_RNA < 6000 & percent.mt < 30)
+
+### second
+library(DoubletFinder)
+library(dplyr)
+library(stringr)
+FindDoublets <- function(library_id, seurat_aggregate) {
+  rnaAggr <- seurat_aggregate
+  seurat_obj <- subset(rnaAggr, idents = library_id)
+  seurat_obj <- NormalizeData(seurat_obj)
+  seurat_obj <- ScaleData(seurat_obj)
+  seurat_obj <- FindVariableFeatures(seurat_obj, selection.method = "vst", nfeatures = 2000)
+  seurat_obj <- RunPCA(seurat_obj)
+  # ElbowPlot(seurat_obj)
+  seurat_obj <- FindNeighbors(seurat_obj, dims = 1:20)
+  seurat_obj <- RunUMAP(seurat_obj, dims = 1:20)
+  DimPlot(seurat_obj)
+  
+  ## pK Identification (no ground-truth) ---------------------------------------------------------------------------------------
+  sweep.res.list_kidney <- paramSweep_v3(seurat_obj, PCs = 1:20, sct = F)
+  sweep.stats_kidney <- summarizeSweep(sweep.res.list_kidney, GT = FALSE)
+  bcmvn_kidney <- find.pK(sweep.stats_kidney)
+  pK <- bcmvn_kidney %>% # select the pK that corresponds to max bcmvn to optimize doublet detection
+    filter(BCmetric == max(BCmetric)) %>%
+    select(pK) 
+  pK <- as.numeric(as.character(pK[[1]]))
+  seurat_doublets <- doubletFinder_v3(seurat_obj, PCs = 1:20, pN = 0.25, pK = pK,
+                                      nExp = round(0.05*length(seurat_obj@active.ident)), 
+                                      reuse.pANN = FALSE, sct = F)
+  
+  # create doublet groupings and visualize results
+  DF.class <- names(seurat_doublets@meta.data) %>% str_subset("DF.classifications")
+  pANN <- names(seurat_doublets@meta.data) %>% str_subset("pANN")
+  
+  #p1 <- ggplot(bcmvn_kidney, aes(x=pK, y=BCmetric)) +geom_bar(stat = "identity") +  ggtitle(paste0("pKmax=",pK)) +theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #p2 <- DimPlot(seurat_doublets, group.by = DF.class)
+  #p3 <- FeaturePlot(seurat_doublets, features = pANN)
+  
+  # create a df of barcodes and doublet designations
+  df_doublet_barcodes <- as.data.frame(cbind(rownames(seurat_doublets@meta.data), seurat_doublets@meta.data[[DF.class]]))
+  return(df_doublet_barcodes)
+}
+
+
+# take an aggregated snRNA seurat object and a list library_id and find doublets. return a df of doublet barcodes
+# send DimPlot and FeaturePlot of doublets for each library to here("plots")
+Idents(healthy) <- "orig.ident"
+rnaAggr <- healthy
+list.doublet.bc <- lapply(levels(rnaAggr), function(x) {FindDoublets(x, seurat_aggregate = rnaAggr)})
+doublet_id <- list.doublet.bc %>%
+  bind_rows() %>%
+  dplyr::rename("doublet_id" = "V2") %>%
+  tibble::column_to_rownames(var = "V1") # this is the barcode column
+table(doublet_id) # quantify total doublet vs. singlet calls (expect ~5% doublets)
+
+# add doublet calls to aggregated snRNA object as doublet_id in meta.data slot
+rnaAggr <- AddMetaData(rnaAggr,doublet_id)
+
+# filter out doublets prior to snRNA preprocessing
+Idents(rnaAggr) <- "doublet_id"
+saveRDS(rnaAggr,'./doubletid.3healthysamples.icc.rds')
+
+###
+pbmc[["percent.mt"]] <- PercentageFeatureSet(pbmc, pattern = "^MT-")
+percent.CD <- pmax(pbmc@assays$RNA@data["CD3D", ],pbmc@assays$RNA@data["CD79A", ])/Matrix::colSums(pbmc@assays$RNA@data[c("CD3D","CD79A"), ])
+percent.CD[is.na(percent.CD)] <- 1
+percent.CD[(pbmc@assays$RNA@data["CD3D", ] < 2) & (pbmc@assays$RNA@data["CD79A", ] < 2)] <- 1
+pbmc <- AddMetaData(object = pbmc, metadata = percent.CD, col.name = "percent.CD")
+
+percent.BD <- pmax(pbmc@assays$RNA@data["CD3D", ],pbmc@assays$RNA@data["KRT18", ])/Matrix::colSums(pbmc@assays$RNA@data[c("CD3D","KRT18"), ])
+percent.BD[is.na(percent.BD)] <- 1
+percent.BD[(pbmc@assays$RNA@data["CD3D", ] < 2) & (pbmc@assays$RNA@data["KRT18", ] < 2)] <- 1
+pbmc <- AddMetaData(object = pbmc, metadata = percent.BD, col.name = "percent.BD")
+
+percent.DD <- pmax(pbmc@assays$RNA@data["EMCN", ],pbmc@assays$RNA@data["KRT18", ])/Matrix::colSums(pbmc@assays$RNA@data[c("EMCN","KRT18"), ])
+percent.DD[is.na(percent.DD)] <- 1
+percent.DD[(pbmc@assays$RNA@data["EMCN", ] < 2) & (pbmc@assays$RNA@data["KRT18", ] < 2)] <- 1
+pbmc <- AddMetaData(object = pbmc, metadata = percent.DD, col.name = "percent.DD")
+
+percent.ED <- pmax(pbmc@assays$RNA@data["CD68", ],pbmc@assays$RNA@data["KRT18", ])/Matrix::colSums(pbmc@assays$RNA@data[c("CD68","KRT18"), ])
+percent.ED[is.na(percent.ED)] <- 1
+percent.ED[(pbmc@assays$RNA@data["CD68", ] < 2) & (pbmc@assays$RNA@data["KRT18", ] < 2)] <- 1
+pbmc <- AddMetaData(object = pbmc, metadata = percent.ED, col.name = "percent.ED")
+
+percent.FD <- pmax(pbmc@assays$RNA@data["CD68", ],pbmc@assays$RNA@data["EMCN", ])/Matrix::colSums(pbmc@assays$RNA@data[c("CD68","EMCN"), ])
+percent.FD[is.na(percent.FD)] <- 1
+percent.FD[(pbmc@assays$RNA@data["CD68", ] < 2) & (pbmc@assays$RNA@data["EMCN", ] < 2)] <- 1
+
+
+percent.AD <- pmax(pbmc@assays$RNA@data["PTPRC", ],pbmc@assays$RNA@data["KRT19", ])/Matrix::colSums(pbmc@assays$RNA@data[c("PTPRC","KRT19"), ])
+percent.AD[is.na(percent.AD)] <- 1
+percent.AD[(pbmc@assays$RNA@data["PTPRC", ] < 2) & (pbmc@assays$RNA@data["KRT19", ] < 2)] <- 1
+pbmc <- AddMetaData(object = pbmc, metadata = percent.AD, col.name = "percent.AD")
+
+percent.GD <- pmax(pbmc@assays$RNA@data["PTPRC", ],pbmc@assays$RNA@data["ALB", ])/Matrix::colSums(pbmc@assays$RNA@data[c("PTPRC","ALB"), ])
+percent.GD[is.na(percent.GD)] <- 1
+percent.GD[(pbmc@assays$RNA@data["PTPRC", ] < 2) & (pbmc@assays$RNA@data["ALB", ] < 2)] <- 1
+pbmc <- AddMetaData(object = pbmc, metadata = percent.GD, col.name = "percent.GD")
+
+pbmc <- AddMetaData(object = pbmc, metadata = percent.FD, col.name = "percent.FD")
+VlnPlot(pbmc,features = c('percent.CD','percent.DD','percent.BD','percent.ED','percent.FD','percent.mt','percent.GD','percent.AD'),ncol = 4,pt.size = 0)
+pbmc <-  subset(pbmc,percent.ED > 0.9 & percent.CD > 0.90 & percent.BD > 0.9 & percent.DD > 0.9 & percent.FD > 0.9 & percent.AD > 0.9 & percent.GD > 0.9 & nFeature_RNA > 300 & nFeature_RNA < 6000 & percent.mt < 30)
+
+### second
+library(DoubletFinder)
+library(dplyr)
+library(stringr)
+FindDoublets <- function(library_id, seurat_aggregate) {
+  rnaAggr <- seurat_aggregate
+  seurat_obj <- subset(rnaAggr, idents = library_id)
+  seurat_obj <- NormalizeData(seurat_obj)
+  seurat_obj <- ScaleData(seurat_obj)
+  seurat_obj <- FindVariableFeatures(seurat_obj, selection.method = "vst", nfeatures = 2000)
+  seurat_obj <- RunPCA(seurat_obj)
+  # ElbowPlot(seurat_obj)
+  seurat_obj <- FindNeighbors(seurat_obj, dims = 1:20)
+  seurat_obj <- RunUMAP(seurat_obj, dims = 1:20)
+  DimPlot(seurat_obj)
+  
+  ## pK Identification (no ground-truth) ---------------------------------------------------------------------------------------
+  sweep.res.list_kidney <- paramSweep_v3(seurat_obj, PCs = 1:20, sct = F)
+  sweep.stats_kidney <- summarizeSweep(sweep.res.list_kidney, GT = FALSE)
+  bcmvn_kidney <- find.pK(sweep.stats_kidney)
+  pK <- bcmvn_kidney %>% # select the pK that corresponds to max bcmvn to optimize doublet detection
+    filter(BCmetric == max(BCmetric)) %>%
+    select(pK) 
+  pK <- as.numeric(as.character(pK[[1]]))
+  seurat_doublets <- doubletFinder_v3(seurat_obj, PCs = 1:20, pN = 0.25, pK = pK,
+                                      nExp = round(0.05*length(seurat_obj@active.ident)), 
+                                      reuse.pANN = FALSE, sct = F)
+  
+  # create doublet groupings and visualize results
+  DF.class <- names(seurat_doublets@meta.data) %>% str_subset("DF.classifications")
+  pANN <- names(seurat_doublets@meta.data) %>% str_subset("pANN")
+  
+  #p1 <- ggplot(bcmvn_kidney, aes(x=pK, y=BCmetric)) +geom_bar(stat = "identity") +  ggtitle(paste0("pKmax=",pK)) +theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #p2 <- DimPlot(seurat_doublets, group.by = DF.class)
+  #p3 <- FeaturePlot(seurat_doublets, features = pANN)
+  
+  # create a df of barcodes and doublet designations
+  df_doublet_barcodes <- as.data.frame(cbind(rownames(seurat_doublets@meta.data), seurat_doublets@meta.data[[DF.class]]))
+  return(df_doublet_barcodes)
+}
+
+
+# take an aggregated snRNA seurat object and a list library_id and find doublets. return a df of doublet barcodes
+# send DimPlot and FeaturePlot of doublets for each library to here("plots")
+Idents(pbmc) <- "orig.ident"
+rnaAggr <- pbmc
+list.doublet.bc <- lapply(levels(rnaAggr), function(x) {FindDoublets(x, seurat_aggregate = rnaAggr)})
+doublet_id <- list.doublet.bc %>%
+  bind_rows() %>%
+  dplyr::rename("doublet_id" = "V2") %>%
+  tibble::column_to_rownames(var = "V1") # this is the barcode column
+table(doublet_id) # quantify total doublet vs. singlet calls (expect ~5% doublets)
+
+# add doublet calls to aggregated snRNA object as doublet_id in meta.data slot
+rnaAggr <- AddMetaData(rnaAggr,doublet_id)
+
+# filter out doublets prior to snRNA preprocessing
+Idents(rnaAggr) <- "doublet_id"
+saveRDS(rnaAggr,'./doubletid.nature.hcc.icc.rds')
+
+table(doubletid.nature.hcc.icc$orig.ident,doubletid.nature.hcc.icc$doublet_id)
+
+
+pbmc <- scRNA
+pbmc$batch <- plyr::mapvalues(x = pbmc$orig.ident,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.18T" ,"pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                c("Normal", "Normal","Normal","Normal","Normal","Normal","Normal","Normal","ICC" , "ICC" ,"ICC", "ICC",   "ICC" ,"ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "HCC", "HCC") )
+pbmc$pathology <- plyr::mapvalues(x = pbmc$orig.ident,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.18T" ,"pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                c("Normal", "Normal","Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC",   "ICC" ,"ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "HCC", "HCC") )
+
+pbmc2 <- pbmc[,!pbmc$seurat_clusters %in% c('32','28','33','25')]
+pbmc2$celltype <- plyr::mapvalues(pbmc2$seurat_clusters,from = c('1','2','8','21','20','14','7','17','24','9','30','33','26','11','23','27','3','10','22','6','13','15','18','5','29','25','0','16','12','4','19','31'),
+                                  to = c('T cell','T cell','T cell','T cell','T cell','NK','NK','Myeloid','Myeloid','Myeloid','Plasma','Plasma','B cell','End','End','End','Fib','Fib','Cho','Cho','Cho','Cho','Cho','Cho','Cho','Hep','Hep','Hep','Hep','Hep','Hep','Hep'))
+
+
+save(file = './pbmc.4pathology.Rds',pbmc,pbmc2)
+
+
+set.seed(123)
+pbmc3 <- pbmc2 [,sample(rownames(pbmc2@meta.data),20000)]
+pbmc3$celltype <- plyr::mapvalues(pbmc3$seurat_clusters,from = c('1','2','8','21','20','14','7','17','24','9','30', '26','11','23','27','3','10','22','6','13','15','18','5','29', '0','16','12','4','19','31'),
+                                  to = c('T cell','T cell','T cell','T cell','T cell','NK','NK','Myeloid','Myeloid','Myeloid','Plasma','B cell','End','End','End','vCAF','mCAF','Cho','Cho','Cho','Cho','Cho','Cho','Cho','Hep','Hep','Hep','Hep','Hep','Hep'))
+pbmc3$celltype <- plyr::mapvalues(pbmc3$celltype,from = c(  'Cho1','Cho2','Cho3' ,'Hep1','Hep2','Hep3'),
+                                  to = c( 'Cho','Cho','Cho' ,'Hep','Hep','Hep'))
+
+Idents(pbmc3) <- 'celltype'
+pbmc3$celltype <- factor(pbmc3$celltype,levels =  c('T cell', 'NK','Myeloid', 'Plasma','B cell','End', 'mCAF','vCAF','Cho','Hep'))
+pbmc3$pathology <- plyr::mapvalues(x = pbmc3$orig.ident,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.18T" ,"pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                    c("Normal", "Normal","Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC",   "ICC" ,"ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+Tcell2$pathology <- plyr::mapvalues(x = Tcell2$orig.ident,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" , "pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                      c("Normal", "Normal","Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC",   "ICC" ,"ICC",    "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+
+Tcell2$pathology <- plyr::mapvalues(x = Tcell2$orig.ident,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.18T" ,"pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal","Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC",   "ICC" ,"ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+myeloid$pathology <- factor(myeloid$pathology,levels = c('Normal', 'Adjacent', 'HCC', 'ICC' ))
+pbmc3$pathology <- factor(pbmc3$pathology,levels = c('Normal', 'Adjacent', 'HCC', 'ICC' ))
+
+pbmc4.markers <- FindAllMarkers(pbmc4,logfc.threshold = log(1.5),test.use = 'wilcox')
+library(dplyr)
+pbmc.markers.top <- pbmc.markers %>% filter(avg_log2FC>0) %>% group_by(cluster) %>% top_n(10,wt=avg_log2FC)
+ 
+
+library(dplyr)
+allTF_human <- read.csv("D:/code/TF_data/allTF.human_v2.txt", header = F)
+allmarkers_HEC_sig_TF <- subset(epi.markers, gene %in% allTF_human$V1)
+allmarkers_HEC_sig_TF %>% group_by(cluster)%>% filter(avg_log2FC > 0) %>% top_n(8, -p_val_adj) -> top10_TF
+
+
+gene_data <- data.frame(t(as.matrix(pbmc)[intersect(row.names(data),pbmc3.markers.top$gene),]),cluster=anno$celltype,check.names = F)
+average_data <- aggregate(.~cluster, gene_data, mean)
+cluster_name <- average_data[,1]
+average_data <- apply(average_data[,2:ncol(average_data)],2,as.numeric)
+rownames(average_data) <- cluster_name
+average_data <- t(average_data)
+phmat1 <- t(scale(t(average_data)))
+phmat1[phmat1> 2] <- 2
+phmat1[phmat1 < -2] <- -2
+#degs
+library(pheatmap)
+pheatmap(phmat1,cluster_rows = F,cluster_cols = F,fontsize = 8,angle_col = 45,colorRampPalette(colors = c('#789FBA','white','#882F21'))(100))
+
+
+
+###infercnv
+ 
+  
+  
+counts_matrix = as.matrix(pbmc@assays$RNA@counts)[rowSums(as.matrix(pbmc@assays$RNA@counts) > 0) > 10,]
+mito.genes <-grep(pattern = "^MT-",x=rownames(pbmc3@assays$RNA@counts),value = T)
+counts_matrix = counts_matrix[! rownames(counts_matrix) %in% mito.genes,]
+colnames(counts_matrix) <- gsub('\\+','\\C',colnames(counts_matrix))
+
+# use more palatable column names (cell identifiers)            
+cpm = scale(counts_matrix, center=F, scale=colSums(counts_matrix)/1e6) 
+cp100k = cpm/10   # convert counts-per-million to counts-per-100k total reads                          
+log2cp100k = log2(cp100k+1)  # log2 transform  
+
+# cell.names <- sapply(seq_along(colnames(log2cp100k)), function(i) paste0("cell_", i), USE.NAMES = F)      
+# colnames(log2cp100k) = cell.names    
+
+write.table(colnames(counts_matrix), file = './quickstart/cellname', sep="\t",col.names = F,row.names = F,quote = F)
+write.table(round(log2cp100k, digits=3), file='./quickstart/pbmc.log2.matrix', quote=F, sep="\t")
+rm(cpm,cp100k,log2cp100k,counts_matrix)
+library(infercnv)
+anno <- pbmc3@meta.data [pbmc3$celltype %in% c(levels(pbmc3@meta.data[,'celltype',drop=F]$celltype)[c(1:7,13)]), ]
+row.names(anno)  <- gsub('\\+','\\C',row.names(anno))
+write(rownames(anno), file= "./quickstart/ref.txt",
+      sep = ",", ncolumns = length(rownames(anno)))
+cat('Rscript /mnt/d/R_package/inferCNV/inferCNV/scripts/inferCNV.R  --cutoff 1 --noise_filter 0.2 --output_dir ./  --vis_bound_threshold " -1,1" ./pbmc.log2.matrix --ref ./ref.txt  /mnt/d/R_package/inferCNV/inferCNV/example/gencode_v19_gene_pos.txt')
+cnv_data <- read.table("./quickstart/expression_pre_vis_transform.txt",sep = "\t",header = T)
+cnv_data <- data.matrix(cnv_data)
+library(ggplot2)
+library(ggsci)
+library(ggpubr)
+cnv_signal <- apply(cnv_data, 2, function(x) mean(x^2))
+names(cnv_signal) <- gsub('PREVIZ.','',names(cnv_signal))
+names(cnv_signal) <- gsub('\\.','\\-',names(cnv_signal))
+
+pbmc@meta.data$cnv <- cnv_signal[rownames(pbmc@meta.data)]
+
+pbmc3@meta.data$cnv2 <- ifelse(pbmc3@meta.data$cnv>0.04,'high','low')
+FeaturePlot(sue,features = 'cnv',min.cutoff = 0,max.cutoff = 0.1)
+FeaturePlot(epi,features = 'cnv',min.cutoff = 0,max.cutoff = 0.1)
+anno <- cbind(sue@meta.data,sue@reductions$umap@cell.embeddings)
+library(dplyr)
+library(ggplot2)
+color_v=RColorBrewer::brewer.pal(12, "Paired")[1:11]
+names(color_v)=as.character(1:7)
+anno %>%  
+  ggplot(anno,mapping = aes(x=UMAP_1,y = UMAP_2,col=Cluster1))+geom_point() +geom_point(size=1)+scale_color_gradientn(colours = colorRampPalette(c('navy','white','red'))(10))+theme_classic()
+anno %>%   ggplot(anno, mapping =  aes(x=hp, y=percent.mt, fill=hp))+geom_violin()+geom_boxplot(width=0.02,fill='orange')+scale_y_log10()+theme(axis.text.x = element_text(angle = 60, hjust = 1))+scale_fill_manual(values = my_cor2)
+range(pbmc.ecell@meta.data$cnv)
+anno$sample <- factor(anno$sample,levels = c('NC1','NC2','NC3','CIN1'))
+compare <- list(c('CIN2','NC1'),c('CIN1','NC1'),c('CESC1','NC1'),c('CESC2','NC1'),c('CESC1','CIN1'),c('CESC7','CIN1'),c('CESC1','CESC7'),c('CESC7','NC1'))
+anno %>% filter(cnv< 0.1) %>% ggplot(anno, mapping =  aes(x=sample, y=cnv, fill=sample))+geom_boxplot(scale = 'width')+theme(axis.text.x = element_text(angle = 60, hjust = 1))
+anno %>%   ggplot(anno, mapping =  aes(x=sample, y=cnv, fill=sample))+geom_violin()+geom_boxplot(width=0.02,fill='orange')+scale_y_log10()+theme(axis.text.x = element_text(angle = 60, hjust = 1))+scale_fill_manual(values = my_cor2)
+
+#### epi
+epi <- pbmc2 [,pbmc2$celltype %in% c('Cho',    'Hep')]
+epi$sample <- plyr::mapvalues(epi$orig.ident,from = c('18N','23N','25N', 'healthy1' , 'healthy2' , 'healthy3' , 'healthy4',  'healthy5','pbmc.17T','pbmc.21T','pbmc.51T'),
+                              to = c('18N','18N', '18N' , '18N' , '18N' , '18N', '18N', '18N','pbmc.23T','pbmc.23T','pbmc.23T'))
+epi <- NormalizeData(epi)
+epi <- ScaleData(epi)
+epi <-FindVariableFeatures(epi)
+epi <- RunPCA(epi,features = VariableFeatures(epi),npcs = 30,verbose = F)
+library(harmony)
+epi <- epi %>% 
+  RunHarmony('sample',plot_convergence=TRUE)
+harmony_embeddings <- Embeddings(epi,'harmony')
+ElbowPlot(epi)
+epi <- epi %>%
+  RunTSNE(reduction='harmony',dims=1:25)%>%
+  RunUMAP(reduction='harmony',dims=1:25)%>%
+  FindNeighbors(reduction='harmony',dims=1:15) %>%
+  FindClusters(resolution=0.4) %>%
+  identity()
+epi <- epi %>% 
+  FindNeighbors(reduction='harmony',dims=1:25) %>%
+  FindClusters(resolution=0.4) %>%
+  identity()
+DimPlot(epi,reduction = 'umap',label = T)
+epi2.markers <- FindAllMarkers(epi2,logfc.threshold = log(1.5),test.use = 'wilcox')
+
+
+library(Seurat)
+library(tidyverse)
+library(patchwork)
+library(SeuratWrappers)
+epi <- pbmc2 [,pbmc2$celltype %in% c('Cho',    'Hep')]
+epi <- epi[,sample(row.names(epi@meta.data),15000)]
+table(epi$orig.ident)
+epi$sample <- plyr::mapvalues(epi$orig.ident,from = c('18N','23N', '25N','healthy1' , 'healthy2' ,  'healthy4',  'healthy5','pbmc.17T', 'pbmc.51T'),
+                              to = c('18N','18N', '18N' , '18N' , '18N' , '18N',  '18N','pbmc.21T','pbmc.21T' ))
+scRNAlist <- SplitObject(epi,split.by = 'sample')
+scRNAlist <- lapply(scRNAlist, FUN = function(x) NormalizeData(x))
+scRNAlist <- lapply(scRNAlist, FUN = function(x) FindVariableFeatures(x))
+scRNA <- RunFastMNN(object.list = scRNAlist)
+scRNA <- RunUMAP(scRNA, reduction = "mnn", dims = 1:20)
+scRNA <- FindNeighbors(scRNA, reduction = "mnn", dims = 1:20)
+scRNA <- FindClusters(scRNA,resolution = 0.4)
+DimPlot(scRNA, pt.size=0.1,label = T )  
+ 
+epi <- scRNA
+epi <- FindNeighbors(epi, reduction = "mnn", dims = 1:25)
+epi <- FindClusters(epi,resolution = 0.7)
+DimPlot(epi, pt.size=0.1,label = T )  
+epi$cluster <- plyr::mapvalues(epi$seurat_clusters,from = c('8','0','7','6','5','3','2','1','4','9'),to = c('EPI_1','EPI_2','EPI_2','EPI_3','EPI_4','EPI_5','EPI_6','EPI_7','EPI_8','EPI_9'))
+Idents(epi) <- 'cluster'
+epi$cluster <-factor(epi$cluster,levels  = c('EPI_1', 'EPI_2','EPI_3','EPI_4','EPI_5','EPI_6','EPI_7','EPI_8','EPI_9'))
+
+load('./cnv.Rds')
+epi2 <- epi[,intersect(row.names(epi@meta.data),names(cnv_signal))]
+epi2@meta.data$cnv <- cnv_signal[rownames(epi2@meta.data)]
+FeaturePlot(epi2,features = 'cnv',min.cutoff = 0,max.cutoff = 0.1)
+anno <- cbind(epi2@meta.data,epi2@reductions$umap@cell.embeddings)
+library(dplyr)
+library(ggplot2)
+anno %>% filter(cnv<0.1) %>% ggplot(anno,mapping = aes(x=UMAP_1,y = UMAP_2,col=cnv))+geom_point() +geom_point(size=1)+scale_color_gradientn(colours = colorRampPalette(c('navy','white','red'))(10))+theme_classic()
+anno %>% filter(cnv< 0.1) %>%  ggplot(anno, mapping =  aes(x=cluster, y=cnv, fill=cluster))+geom_boxplot()+theme(axis.text.x = element_text(angle = 60, hjust = 1))+scale_fill_manual(values = my_cor1)
+range(pbmc.ecell@meta.data$cnv)
+range(pbmc.ecell@meta.data$cnv)
+ggplot(gsva_data, mapping =  aes(x=cluster, y=REACTOME_PI3K_AKT_ACTIVATION, fill=batch))+geom_boxplot(scale = 'width')+theme(axis.text.x = element_text(angle = 60, hjust = 1))+scale_fill_manual(values = c('#003987','#46A638','#BD7E19','#B51E23'))
+
+wilcox.test(mye@meta.data[mye@meta.data$cluster %in% 'DC_LAMP3',]$BIOCARTA_41BB_PATHWAY,mye@meta.data[mye@meta.data$cluster %in% 'TAM_CCL18',]$BIOCARTA_41BB_PATHWAY)
+wilcox.test(mye@meta.data[mye@meta.data$cluster %in% 'DC_LAMP3',]$BIOCARTA_41BB_PATHWAY,mye@meta.data[mye@meta.data$cluster %in% 'TAM_CCL18',]$BIOCARTA_41BB_PATHWAY,var.equal=FALSE)$p.value
+epi.markers <- FindAllMarkers(epi,logfc.threshold = log(1.5),test.use = 'wilcox')
+library(dplyr)
+epi2.markers.top <- epi2.markers %>% filter(avg_log2FC>0) %>% group_by(cluster) %>% top_n(10,wt=avg_log2FC)
+
+p2=DimPlot(pbmc3, reduction = "umap", 
+           label = TRUE, repel = T,pt.size = 0.5) + NoLegend()
+pos=pbmc3@reductions$umap@cell.embeddings
+pos=pos[pbmc3@assays$RNA@counts['JAG1',]>0,]
+head(pos)
+library(ggplot2)
+p2+geom_point(aes(x=UMAP_1,y=UMAP_2), 
+              shape = 21,# colour = "black",
+              fill = "grey", size = 1,  
+              data = as.data.frame(pos))
+
+load('D:/Intrahepatic_cholangiocarcinoma_matrix/HCC/ALL/pbmc3.mnn.Rds.marker.Rdata')
+
+annot <- sue@meta.data
+cell_num <- table(as.character(annot$orig.ident))
+num_table <- table(annot$orig.ident, annot$cluster)[names(cell_num),]
+num_table <- data.frame(num_table/as.numeric(cell_num))
+names(num_table) <- c('sample','cluster','proportion')
+library(stringr)
+num_table$batch <- plyr::mapvalues(x = num_table$sample,from  = c( 'healthy1',  'healthy2',    'healthy3',    'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.18T" , "pbmc.20T" , "pbmc.21T" , "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal", "Normal","Normal", "Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC","ICC",    "ICC" ,"ICC",  "ICC",   "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+
+#???匕?
+library(ggpubr)
+library(reshape)
+compar <- list(c("Normal", "ICC" ),c("Normal", "HCC" ),c("HCC", "ICC" ),c('Normal','Adjacent'),c('ICC','Adjacent'),c('HCC','Adjacent'))
+
+num_table$batch <- factor(num_table$batch,levels = c('Normal', 'Adjacent','HCC','ICC'))
+ggboxplot(num_table, x = "batch", y = "proportion", color = "batch",palette = "jco", add = "jitter", facet.by = "cluster", short.panel.labs = FALSE)+ 
+  stat_compare_means(label="p.format",method = 'wilcox',comparisons = compar)+theme(legend.position="right",axis.text.x = element_text(angle = 45, hjust = 1))+facet_wrap(ncol =5,'cluster',scales = 'free')+labs(y='Cell Proportion (%)')
+
+
+a <- read.table('D:/code/common_data/Angiogenesis.txt',header = T)
+b <- read.table('D:/code/common_data/Apoptosis.txt',header = T)
+c <- read.table('D:/code/common_data/DNA_damage.txt',header = T)
+d <- read.table('D:/code/common_data/DNA_repair.txt',header = T)
+e <- read.table('D:/code/common_data/Stemness.txt',header = T)
+f <- read.table('D:/code/common_data/Hypoxia.txt',header = T)
+g <- read.table('D:/code/common_data/Cell_Cycle.txt',header = T)
+h <- read.table('D:/code/common_data/Differentiation.txt',header = T)
+i <- read.table('D:/code/common_data/EMT.txt',header = T)
+j <- read.table('D:/code/common_data/Inflammation.txt',header = T)
+k <- read.table('D:/code/common_data/Invasion.txt',header = T)
+l <- read.table('D:/code/common_data/Metastasis.txt',header = T)
+m <- read.table('D:/code/common_data/Proliferation.txt',header = T)
+n <- read.table('D:/code/common_data/Quiescence.txt',header = T)
+ 
+
+TFHset = list(a$GeneName,b$GeneName,c$GeneName,d$GeneName,e$GeneName,f$GeneName,g$GeneName,h$GeneName,i$GeneName,j$GeneName,k$GeneName,l$GeneName,m$GeneName,n$GeneName)
+names(TFHset) <- c('Angiogenesis','Apoptosis','DNA_damage','DNA_repair','Stemness','Hypoxia','Cell_Cycle',
+                    'Differentiation','EMT','Inflammation','Invasion','Metastasis','Proliferation','Quiescence')
+
+library(GSVA)
+ES <- gsva(as.matrix(TEC2@assays$RNA@counts), TFHset)
+library(GSEABase)
+geneset2 <- getGmt('D:/code/symbols/h.all.v6.2.symbols.gmt')
+system.time(gsva_es_TEC <- gsva(as(TEC2@assays$RNA@data,"matrix"), geneset2, mx.diff=1,parallel.sz =20))
+save(file = './TEC.h.gsva.Rds',gsva_es_TEC)
+anno <- TEC2@meta.data
+gsva_data <- data.frame(t(gsva_es_TEC[,rownames(anno)]),check.names = F)
+gsva_data$cluster <- anno$cluster
+gsva_data$batch <- anno$batch
+
+gsva_aggr <- aggregate(.~cluster,gsva_data,mean)
+rownames(gsva_aggr) <- gsva_aggr$cluster
+gsva_aggr <- gsva_aggr[,-1]
+phmat <- t(scale(t(gsva_aggr)))
+phmat [phmat>1.5] <- 1.5
+phmat [phmat < -1.5] <- -1.5
+colnames(phmat) <- gsub(pattern = 'HALLMARK_',replacement = '',colnames(phmat))
+colnames(phmat) <- tolower(colnames(phmat))
+pheatmap::pheatmap(t(phmat),color = colorRampPalette(colors = c('#0000FE','#A6CEE3','white','#D28F8A','#CC0000'))(100),show_colnames = T,border_color = 'white',angle_col = 45)
+
+mm <- data.frame(t(gsva_es_igan_c2[c('REACTOME_CHEMOKINE_RECEPTORS_BIND_CHEMOKINES'),]),check.names = F)
+### myeloid
+myeloid <- pbmc2 [, pbmc2$celltype %in% 'Myeloid']
+myeloidlist <- SplitObject(myeloid,split.by = 'orig.ident')
+myeloidlist <- lapply(myeloidlist, FUN = function(x) NormalizeData(x))
+myeloidlist <- lapply(myeloidlist, FUN = function(x) FindVariableFeatures(x))
+myeloid <- RunFastMNN(object.list = myeloidlist)
+myeloid <- RunUMAP(myeloid, reduction = "mnn", dims = 1:15)
+myeloid <- FindNeighbors(myeloid, reduction = "mnn", dims = 1:30)
+myeloid <- FindClusters(myeloid,resolution = 1.2)
+load('D:/lab_cor.Rdata')
+DimPlot(myeloid, pt.size=0.1,label = T,cols = my_cor2) + 
+  ggtitle("cluster")
+DimPlot(myeloid, group.by="orig.ident", pt.size=0.1,cols = my_cor2) + 
+  ggtitle("orig.ident")
+DimPlot(myeloid, group.by="batch", pt.size=0.1,cols = my_cor2) + 
+  ggtitle("orig.ident")
+Idents(myeloid) <- 'seurat_clusters'
+mepi.markers <- FindAllMarkers(epi,logfc.threshold = log(1.5),test.use = 'wilcox')
+library(dplyr)
+epi.markers.top <- mepi.markers %>% filter(avg_log2FC>0) %>% group_by(cluster) %>% top_n(12,wt=avg_log2FC)
+myeloid$celltype <- plyr::mapvalues(myeloid$seurat_clusters,from = c('6','10','7','8','9','2','3','13','12','11','1','0','4','5'),
+                                    to = c('MARCO+ Mac','FOLR2+ Mac','TREM2+ Mac','C1QC+ Mac','C1QC+ Mac','CD1C+ DC','CD1C+ DC','LAMP3+ DC','CLEC9A+ DC','CD16+ Mono','CD14/CD16 Mono','CD14+ Mono','CD14+ Mono','CD14+ Mono'))
+Idents(myeloid) <- 'celltype'
+myeloid$celltype <- factor(myeloid$celltype,levels  = c('MARCO+ Mac','FOLR2+ Mac','TREM2+ Mac','C1QC+ Mac','CD1C+ DC','LAMP3+ DC','CLEC9A+ DC','CD16+ Mono','CD14/CD16 Mono','CD14+ Mono'))
+Idents(myeloid) <- 'celltype'
+myeloid$pathology <- plyr::mapvalues(x = myeloid$orig.ident,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.18T" ,"pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal","Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC",   "ICC" ,"ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+gene_data <- data.frame(t(as.matrix(Tcell2@assays$RNA@data)[tcell.markers.top$gene,]),cluster=Tcell2@meta.data$celltype,check.names = F)
+average_data <- aggregate(.~cluster, gene_data, mean)
+cluster_name <- average_data[,1]
+average_data <- apply(average_data[,2:ncol(average_data)],2,as.numeric)
+rownames(average_data) <- cluster_name
+average_data <- t(average_data)
+phmat1 <- t(scale(t(average_data)))
+phmat1[phmat1> 2] <- 2
+phmat1[phmat1 < -2] <- -2
+#degs
+library(pheatmap)
+pheatmap(phmat1,cluster_rows = F,cluster_cols = F,fontsize = 8,angle_col = 45,colorRampPalette(colors = c('#789FBA','white','#882F21'))(100))
+
+annot <- myeloid@meta.data
+cell_num <- table(as.character(annot$orig.ident))
+num_table <- table(annot$orig.ident, annot$celltype)[names(cell_num),]
+num_table <- data.frame(num_table/as.numeric(cell_num))
+names(num_table) <- c('sample','cluster','proportion')
+library(stringr)
+num_table$batch <- plyr::mapvalues(x = num_table$sample,from  = c( 'healthy1',  'healthy2',  'healthy3',    'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.18T" ,"pbmc.20T", "pbmc.21T",  "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal", "Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC",   "ICC" ,"ICC" ,"ICC", "ICC" ,   "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+
+#???匕?
+library(ggpubr)
+library(reshape)
+compar <- list(c("Normal", "ICC" ),c("Normal", "HCC" ),c("HCC", "ICC" ),c('Normal','Adjacent'),c('ICC','Adjacent'),c('HCC','Adjacent'))
+
+num_table$batch <- factor(num_table$batch,levels = c('Normal', 'Adjacent','HCC','ICC'))
+ggboxplot(num_table, x = "batch", y = "proportion", color = "batch",palette = "jco", add = "jitter", facet.by = "cluster", short.panel.labs = FALSE)+ 
+  stat_compare_means(label="p.format",method = 'wilcox',comparisons = compar)+theme(legend.position="right",axis.text.x = element_text(angle = 45, hjust = 1))+facet_wrap(ncol =5,'cluster',scales = 'free')+labs(y='Cell Proportion (%)')
+
+library(Seurat)
+library(monocle)
+CD8 <- myeloid [,myeloid$celltype %in% c(    'MARCO+ Mac',  'TREM2+ Mac',      'C1QC+ Mac',       'CD1C+ DC',    'CD16+ Mono', 'CD14/CD16 Mono' ,  'CD14+ Mono')]
+bcell2 <- bcell[,bcell$cluster %in% c('B_CD69','B_CD27_CXCR5','B_CXCR5_MKI67') & !bcell$seurat_clusters %in% c('0','3')]
+endo2 <- endo[,!endo$cluster %in% 'Endo_PDPN']
+pd <- mes@meta.data [,c('cluster'),drop=F]
+pd <- new('AnnotatedDataFrame',pd)
+HSMM <- newCellDataSet(as.matrix(mes@assays$RNA@data),phenoData = pd)
+HSMM <- estimateSizeFactors(HSMM)
+HSMM <- estimateDispersions(HSMM)
+disp_table <- dispersionTable(HSMM)
+ordering_genes <- subset(disp_table, mean_expression >0.1 &
+                           dispersion_empirical >= 1.2 * dispersion_fit)$gene_id
+cell_cycle<-read.csv("D:/cell_cycle_genes.csv")
+ordering_genes <- setdiff(ordering_genes, cell_cycle$`Cell cycle related genes(304)`)
+
+HSMM<- setOrderingFilter(HSMM, ordering_genes)
+plot_ordering_genes(HSMM)
+HSMM <- reduceDimension(HSMM,max_components=2)
+HSMM <- orderCells(HSMM, reverse=FALSE)
+load('D:/lab_cor.Rdata')
+plot_cell_trajectory(HSMM,color_by = "cluster",show_branch_points = F,cell_size = 0.7)+theme_bw()+scale_color_manual(values = pal_colorbrewer_paired)
+plot_cell_trajectory(HSMM,color_by = 'State',show_branch_points = F,cell_size = 0.7)+theme_bw()+scale_color_manual(values = my_cor1)
+HSMM <- orderCells(HSMM, root_state =1)
+plot_cell_trajectory(HSMM,color_by = 'Pseudotime',show_branch_points = F,cell_size = 0.7)+theme_bw()+scale_color_gradientn(colours =  colorRampPalette(rev(brewer.pal(10, "Spectral")))(99)) +
+  scale_size(range = c(3,3))
+CombinePlots(list(p1,p2,p3),ncol = 1)
+library(monocle)
+library(tidyverse)
+library(ggridges)
+library(RColorBrewer)
+library(scales)
+plotdf=pData(HSMM)
+library(ggridges)
+ggplot(plotdf, aes(x=Pseudotime,y=cluster,fill = stat(x))) +
+  geom_density_ridges_gradient(scale=1) +
+  geom_vline(xintercept = c(5,10),linetype=2)+
+  scale_fill_gradientn(name="Pseudotime",colors = colorRampPalette(rev(brewer.pal(10, "Spectral")))(99))+
+  scale_y_discrete("")+
+  theme_minimal()+theme(panel.grid = element_blank())
+
+
+geneset <- readxl::read_excel('D:/code/common_data/mmc2.xlsx')
+geneset2 <- readxl::read_excel('D:/code/common_data/mmc5.xlsx')
+geneset2  <- na.omit(geneset2 )
+mye  <- AddModuleScore(mye ,features = list( geneset$`Activated DC`, geneset$`Migratory DC`,geneset2$M1,geneset2$M2,geneset2$Angiogenesis,geneset2$Phagocytosis ),name = c('Activated.score','Migratory.score','M1.score','M2.score','Angiogenesis.score','Phagocytosis.score'))
+source('D:/code/function.R')
+VlnPlot(mye,features = c('Activated.score1' ,   "Migratory.score2" ,   "M1.score3"    ,       "M2.score4"    ,       "Angiogenesis.score5", "Phagocytosis.score6"),cols = my36colors,ncol = 3,pt.size = 0)
+anno <- mye@meta.data[,c("Activated.score1" ,   "Migratory.score2" ,   "M1.score3"    ,       "M2.score4"    ,       "Angiogenesis.score5", "Phagocytosis.score6",'cluster')]
+gsva_aggr <- aggregate(.~cluster,anno,mean)
+rownames(gsva_aggr) <- gsva_aggr$cluster
+gsva_aggr <- gsva_aggr[,-1]
+phmat <- t(scale(t(gsva_aggr)))
+phmat <- gsva_aggr
+phmat [phmat>0.2] <- 0.2
+phmat [phmat < -0.2] <- -0.2
+pheatmap::pheatmap(t(gsva_aggr),color = colorRampPalette(c("blue","white",   "red" ))(100),show_colnames = T)
+
+
+DimPlot(myeloid)
+dc <- myeloid [,myeloid$celltype %in% c('CD1C+ DC',      'LAMP3+ DC',     'CLEC9A+ DC')]
+
+annot <- myeloid@meta.data
+cell_num <- table(as.character(annot$orig.ident))
+num_table <- table(annot$orig.ident, annot$celltype)[names(cell_num),]
+num_table <- data.frame(num_table/as.numeric(cell_num))
+names(num_table) <- c('sample','cluster','proportion')
+library(stringr)
+num_table$batch <- plyr::mapvalues(x = num_table$sample,from  = c( 'healthy1',  'healthy2',  'healthy3',    'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.21T" ,"pbmc.18T" ,"pbmc.20T",   "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal", "Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC", "ICC",  "ICC",  "ICC" ,"ICC", "ICC" ,   "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+
+#???匕?
+library(ggpubr)
+library(reshape)
+compar <- list(c("Normal", "ICC" ),c("Normal", "HCC" ),c("HCC", "ICC" ),c('Normal','Adjacent'),c('ICC','Adjacent'),c('HCC','Adjacent'))
+
+num_table$batch <- factor(num_table$batch,levels = c('Normal', 'Adjacent','HCC','ICC'))
+num_table <- num_table [num_table$cluster %in% c('CD1C+ DC',      'LAMP3+ DC',     'CLEC9A+ DC'),]
+ggboxplot(num_table, x = "batch", y = "proportion", color = "batch",palette = "jco", add = "jitter", facet.by = "cluster", short.panel.labs = FALSE)+ 
+  stat_compare_means(label="p.format",method = 'wilcox',comparisons = compar)+theme(legend.position="right",axis.text.x = element_text(angle = 45, hjust = 1))+facet_wrap(ncol =5,'cluster',scales = 'free')+labs(y='Cell Proportion (%)')
+
+
+###cellchat
+anno1 <- EPI@meta.data[,'cluster',drop=F]
+anno2 <- Fib@meta.data[,'cluster',drop=F]
+epi2$celltype <- epi2$cluster
+anno3 <- epi2@meta.data[,'celltype',drop=F]
+anno4 <- stroma@meta.data[,'celltype',drop=F]
+anno <- rbind(anno1,anno2)
+load('./pbmc.4pathology.Rds')
+table(anno$celltype)
+library(CellChat)
+library(Seurat)
+pbmc4 <- pbmc2 [,row.names(anno)]
+pbmc4$Celltype <- anno$celltype
+su <- merge(EPI,Fib)
+data.input = as.matrix(pbmc2@assays$RNA@data ) # normalized data matrix
+identity = data.frame(group = anno$celltype, row.names = names(anno$celltype)) # create a dataframe consisting of the cell labels
+unique(identity$group)
+cellchat <- createCellChat(object = data.input, group.by = "cluster",meta = pbmc2@meta.data)
+levels(cellchat@idents)
+groupSize <- as.numeric(table(cellchat@idents))
+CellChatDB <- CellChatDB.human # use CellChatDB.human if running on human data
+cellchat@DB <- CellChatDB
+cellchat <- subsetData(cellchat) # subset the expression data of signaling genes for saving computation cost
+future::plan("multiprocess", workers = 1) # do parallel
+cellchat <- identifyOverExpressedGenes(cellchat)
+cellchat <- identifyOverExpressedInteractions(cellchat)
+cellchat <- projectData(cellchat, PPI.human)
+cellchat <- computeCommunProb(cellchat)
+cellchat <- computeCommunProbPathway(cellchat)
+cellchat <- aggregateNet(cellchat)
+groupSize <- as.numeric(table(cellchat@idents))
+save('D:/Intrahepatic_cholangiocarcinoma_matrix/pancancer/hcc.EPI.Fib.cellchat.Rds',cellchat)
+par(mfrow = c(1,2), xpd=TRUE)
+netVisual_circle(cellchat@net$count, vertex.weight = groupSize, weight.scale = T, label.edge= F, title.name = "Number of interactions")
+netVisual_circle(cellchat@net$weight, vertex.weight = groupSize, weight.scale = T, label.edge= F, title.name = "Interaction weights/strength")
+
+
+mat <- cellchat@net$weight
+par(mfrow = c(3,3), xpd=TRUE)
+for (i in 1:nrow(mat)) {
+  mat2 <- matrix(0, nrow = nrow(mat), ncol = ncol(mat), dimnames = dimnames(mat))
+  mat2[i, ] <- mat[i, ]
+  netVisual_circle(mat2, vertex.weight = groupSize, weight.scale = T, edge.weight.max = max(mat), title.name = rownames(mat)[i])
+}
+
+genes <- cellchat@netP
+pathways.show.all <- cellchat@netP$pathways
+pathways.show <- c("SPP1") 
+# Hierarchy plot
+# Here we define `vertex.receive` so that the left portion of the hierarchy plot shows signaling to fibroblast and the right portion shows signaling to immune cells 
+par(mfrow=c(1,2))
+netVisual_aggregate(cellchat, signaling = 'NOTCH', layout = "circle")
+par(mfrow=c(1,1))
+netVisual_aggregate(cellchat, signaling = 'SPP1', layout = "chord")
+netVisual_chord_gene(cellchat, sources.use = 15, targets.use = c(10), lab.cex = 0.5,legend.pos.y = 30)
+netVisual_chord_gene(cellchat, sources.use = c(1), targets.use = c(5), legend.pos.x = 15)
+netVisual_chord_gene(cellchat,   targets.use= c(20,23),sources.use = c(1,5,6,12,15), legend.pos.x = 15)
+plotGeneExpression(cellchat, signaling = "ICAM")
+netVisual_chord_gene(cellchat, sources.use = c(9,10,11), targets.use = c(15),legend.pos.x = 8)
+netVisual_chord_gene(cellchat, sources.use = c(1,2,3), targets.use = c(4:5), legend.pos.x = 8)
+netVisual_chord_gene(cellchat, targets.use = c(24), sources.use = c(11:13), legend.pos.x = 8)
+
+netAnalysis_signalingRole_heatmap(cellchat, signaling = c("TIGIT", "PVR",'CD96','CXCL'))
+pathways.show <- 'GAS'
+pairLR.CXCL <- extractEnrichedLR(cellchat, signaling = pathways.show, geneLR.return = FALSE)
+LR.show <- pairLR.CXCL[2,] 
+
+netVisual_individual(cellchat, signaling = pathways.show, pairLR.use = LR.show, layout = "chord")
+netVisual_bubble(cellchat, sources.use =c(1,5), targets.use = c(20:29), signaling = c("TIGIT", "PVR",'CD96','CXCL'), remove.isolate = FALSE)
+
+####
+epi <-sue[,sue$cluster%in% 'EPI']
+data_cpDB <- as.matrix(epi@assays$RNA@counts)
+# eg = bitr(rownames(data_cpDB), fromType="SYMBOL", toType=c("ENSEMBL"), OrgDb="org.Hs.eg.db")
+library(clusterProfiler)
+library(org.Hs.eg.db)
+data_cpDB <- data.input
+eg <- AnnotationDbi::select(org.Hs.eg.db, keys = rownames(data_cpDB), columns = c("SYMBOL", "ENSEMBL"), keytype="SYMBOL")
+eg <- eg[!duplicated(eg$ENSEMBL), ]
+eg <- na.omit(eg)
+data_cpDB <- data_cpDB[rownames(data_cpDB) %in% eg$SYMBOL, ]
+dim(eg);dim(data_cpDB); table(rownames(data_cpDB) == eg$SYMBOL)
+rownames(data_cpDB) <- plyr::mapvalues(rownames(data_cpDB), from = eg$SYMBOL, to = eg$ENSEMBL)
+colnames(anno) <- "cell_type"
+getwd()
+dir.create('./cellphonedb2')
+write.table(data_cpDB, file = "EPI_CESC_count.txt",sep = '')
+write.csv(data_cpDB, file = "./EPI_cpDB.csv")
+# cellphonedb method statistical_analysis ./all_cpDB_meta.csv ./all_cpDB_count.csv --iterations=10 --threads=2
+
+
+### stroma
+stroma <- pbmc3 [, pbmc3$celltype %in% c('Fib','End')]
+stroma$sample <- plyr::mapvalues(stroma$orig.ident,from = c('pbmc.17T',  'pbmc.18T',  'pbmc.20T'),to = c('pbmc.24T',  'pbmc.24T' , 'pbmc.24T'))
+stromalist <- SplitObject(stroma,split.by = 'sample')
+stromalist <- lapply(stromalist, FUN = function(x) NormalizeData(x))
+stromalist <- lapply(stromalist, FUN = function(x) FindVariableFeatures(x))
+stroma <- RunFastMNN(object.list = stromalist)
+stroma <- RunUMAP(stroma, reduction = "mnn", dims = 1:25)
+stroma <- FindNeighbors(stroma, reduction = "mnn", dims = 1:20)
+stroma <- FindClusters(stroma,resolution = 0.2)
+load('D:/lab_cor.Rdata')
+
+p1 <- DimPlot(stroma, pt.size=0.1,label = T,cols = my_cor2)  
+DimPlot(stroma, group.by="orig.ident", pt.size=0.1,cols = my_cor2) 
+p2 <- DimPlot(stroma, group.by="pathology", pt.size=0.1,cols = my_cor2)  
+sue.markers <- FindAllMarkers(sue,logfc.threshold = log(1.5),test.use = 'wilcox')
+
+
+df = as.data.frame(table(sue.markers$cluster))
+colnames(df) = c('cluster','NofDEGs')
+sue$NofDEGs = df[match(sue$cluster,df$cluster),2]
+library(patchwork)
+DimPlot(sue,label = T)+FeaturePlot(sue,'NofDEGs')
+
+
+library(dplyr)
+stroma.markers.top <- stroma.markers %>% filter (avg_log2FC > 0) %>% group_by(cluster) %>% top_n(30,wt=avg_log2FC)
+stroma$celltype <- plyr::mapvalues(stroma$seurat_clusters,from = c('0','3','1','2'),to = c('vCAF','mCAF','End-CD36','End-PLVAP'))
+stroma$celltype <- factor(stroma$celltype, levels = c('vCAF','mCAF','End-CD36','End-PLVAP'))
+Idents(stroma) <- 'celltype'
+annot <- Tcell2@meta.data
+cell_num <- table(as.character(annot$orig.ident))
+num_table <- table(annot$orig.ident, annot$celltype)[names(cell_num),]
+num_table <- data.frame(num_table/as.numeric(cell_num))
+names(num_table) <- c('sample','cluster','proportion')
+library(stringr)
+num_table$batch <- plyr::mapvalues(x = num_table$sample,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4','healthy5',  '18N',  '23N',  '25N', "pbmc.17T", 'pbmc.21T' , "pbmc.20T",  "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal","Normal","Normal","Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,    "ICC" ,"ICC" ,"ICC", "ICC" ,   "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+
+num_table$batch <- plyr::mapvalues(x = num_table$sample,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4','healthy5',  '18N',  '23N',  '25N', "pbmc.17T","pbmc.18T",'pbmc.21T' , "pbmc.20T",  "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal","Normal","Normal","Normal","Normal","Normal",'Normal',"ICC" , "ICC" ,    "ICC" ,"ICC" ,"ICC", "ICC" ,  "ICC" , "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+
+#???匕?
+library(ggpubr)
+library(reshape)
+compar <- list(c("Normal", "ICC" ),c("Normal", "HCC" ),c("HCC", "ICC" ),c('Normal','Adjacent'),c('ICC','Adjacent'),c('HCC','Adjacent'))
+compar <- list(c("Normal", "ICC" ),c("Normal", "HCC" ),c("ICC", "HCC" ) )
+num_table$batch <- factor(num_table$batch,levels = c('Normal', 'Adjacent','HCC','ICC'))
+num_table$batch <- factor(num_table$batch,levels = c('Normal',  'HCC','ICC'))
+
+ggboxplot(num_table, x = "batch", y = "proportion", color = "batch",palette = "jco", add = "jitter", facet.by = "cluster", short.panel.labs = FALSE)+ stat_compare_means(label="p.format",method = 't.test',comparisons = compar)+theme(legend.position="right",axis.text.x = element_text(angle = 45, hjust = 1))+facet_wrap(ncol =5,'cluster',scales = 'free')+labs(y='Cell Proportion (%)')
+
+
+### Tcell
+Tcell <- pbmc2 [, pbmc2$celltype %in% c('T cell','NK')]
+load('./tcell.4pathology.Rds')
+Tcell2 <- Tcell [,sample(row.names(Tcell@meta.data),15000)]
+Tcelllist <- SplitObject(Tcell2,split.by = 'orig.ident')
+Tcelllist <- lapply(Tcelllist, FUN = function(x) NormalizeData(x))
+Tcelllist <- lapply(Tcelllist, FUN = function(x) FindVariableFeatures(x))
+Tcell <- RunFastMNN(object.list = Tcelllist)
+Tcell <- RunUMAP(Tcell, reduction = "mnn", dims = 1:25)
+Tcell2 <- FindNeighbors(Tcell2, reduction = "mnn", dims = 1:20)
+Tcell2 <- FindClusters(Tcell2,resolution = 1.2)
+load('D:/lab_cor.Rdata')
+DimPlot(Tcell2, pt.size=0.1,label = T,cols = my_cor2)  
+DimPlot(Tcell, group.by="orig.ident", pt.size=0.1,cols = my_cor2) 
+p2 <- DimPlot(Tcell, group.by="pathology", pt.size=0.1,cols = my_cor2)  
+
+Tcell.markers2 <- FindAllMarkers(Tcell2,logfc.threshold = log(1.5),test.use = 'wilcox')
+library(dplyr)
+tcell.markers.top <- Tcell.markers2 %>% filter (avg_log2FC > 0) %>% group_by(cluster) %>% top_n(9,wt=avg_log2FC)
+Tcell$celltype <- plyr::mapvalues(Tcell$seurat_clusters,from = c('12','1','8','9','2','5','0','11','10','7','4','6','3'),to = c('FOXP3+ Treg','CD4 Naive','CD4 Naive','CD4 Naive','CD8 Naive','IFNG+ CD8','GZMK+ CD8','GZMB+ CD8','HAVCR2+ CD8','NKT','GZMK+ NK','GZMK+ NK','GZMB+ NK'))
+Idents(Tcell2) <- 'celltype'
+Tcell$celltype <- factor(Tcell$celltype,levels  = c('FOXP3+ Treg','CD4 Naive', 'CD8 Naive','IFNG+ CD8','GZMK+ CD8','GZMB+ CD8','HAVCR2+ CD8','NKT','GZMK+ NK', 'GZMB+ NK'))
+Idents(Tcell2) <- 'celltype'
+Tcell2$celltype <- plyr::mapvalues(Tcell2$seurat_clusters,from = c('12','1','7','2','3','0','10','11','9','4','5','6'),to = c('Treg','CD4 Naive','CD4 Naive','CD8 Naive','CD8-Cyto','CD8-PreExha','CD8-Exha','CD8-MT','NKT','NK-FCGR3A','NK-XCL2','NK-XCL2'))
+Tcell2$celltype <-factor(Tcell2$celltype , levels = c('Treg','CD4 Naive', 'CD8 Naive','CD8-Cyto','CD8-PreExha','CD8-Exha','CD8-MT','NKT','NK-FCGR3A','NK-XCL2' ))
+
+Tcell2 <- Tcell [,!Tcell$seurat_clusters %in% '8']
+annot <- Tcell2@meta.data
+cell_num <- table(as.character(annot$orig.ident))
+num_table <- table(annot$orig.ident, annot$celltype)[names(cell_num),]
+num_table <- data.frame(num_table/as.numeric(cell_num))
+names(num_table) <- c('sample','cluster','proportion')
+library(stringr)
+num_table$batch <- plyr::mapvalues(x = num_table$sample,from  = c( 'healthy1',  'healthy2',  'healthy3',  'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal","Normal","Normal","Normal","Normal","Normal","Normal","ICC" , "ICC" ,"ICC",  "ICC" ,"ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "HCC", "HCC") )
+num_table$batch <- plyr::mapvalues(x = num_table$sample,from  = c( 'healthy1',  'healthy2',     'healthy4',  'healthy5' ,'18N',  '23N',  '25N', "pbmc.17T" ,"pbmc.20T", "pbmc.21T", "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c("Normal", "Normal","Normal", "Normal","Adjacent","Adjacent",'Adjacent',"ICC" , "ICC" ,"ICC",  "ICC" ,"ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+num_table <- num_table [!num_table$cluster %in% '8',]
+
+#???匕?
+library(ggpubr)
+library(reshape)
+compar <- list(c("Normal", "ICC" ),c("Normal", "HCC" ), c('ICC','Adjacent'),c('HCC','Adjacent'))
+compar <- list(c("Normal", "ICC" ),c("Normal", "HCC" ),c("HCC", "ICC" ))
+
+num_table$batch <- factor(num_table$batch,levels = c('Normal','Adjacent', 'HCC','ICC'))
+
+ggplot(num_table,aes(x = cluster,y = proportion,fill = hp)) +
+  # ????????
+  stat_summary(fun = mean,geom = 'col',
+               # ???颖呖???小????色
+               size = 0.5,color = 'black',
+               position = position_dodge2(),
+               width = 0.9)  +scale_fill_manual(values =batch.color) +
+  # # ??????????
+  stat_summary(fun.data = 'mean_se',geom = 'errorbar',
+               color = 'black',
+               position = position_dodge(width = 0.9),
+               width = 0.3,size = 0.8) +
+  # ???佣?????
+  geom_point(aes(color = hp),
+             # ????示图??
+             show.legend = F,
+             position = position_jitterdodge(seed = 123,
+                                             jitter.width = 0.3,
+                                             dodge.width = 0.9),
+             # ??状
+             # shape = 1,
+             # ??小
+             size = 1,
+             fill = 'black'
+  ) +
+  # ???????呖???色
+  scale_color_manual(values =  rep('grey',4)) +
+  # y????0??始
+  scale_y_continuous(expand = c(0,0)) +
+  theme_classic(base_size = 16) +theme_bw() 
+
+ggboxplot(num_table, x = "batch", y = "proportion", color = "batch",palette = "jco", add = "jitter", facet.by = "cluster", short.panel.labs = FALSE)+ stat_compare_means(label="p.format",method = 't.test',comparisons = compar)+theme(legend.position="right",axis.text.x = element_text(angle = 45, hjust = 1))+facet_wrap(ncol =5,'cluster',scales = 'free')+labs(y='Cell Proportion (%)')
+
+library(Seurat)
+library(monocle)
+CD8 <- Tcell2 [,Tcell2$celltype %in% c('CD8 Naive',    'CD8-Cyto', 'CD8-PreExha',    'CD8-Exha')]
+pd <- CD8@meta.data [,c('batch','celltype','pathology'),drop=F]
+pd <- new('AnnotatedDataFrame',pd)
+HSMM <- newCellDataSet(as.matrix(CD8@assays$RNA@data),phenoData = pd)
+HSMM <- estimateSizeFactors(HSMM)
+HSMM <- estimateDispersions(HSMM)
+disp_table <- dispersionTable(HSMM)
+ordering_genes <- subset(disp_table, mean_expression >0.14 &
+                           dispersion_empirical >= 1.0  * dispersion_fit)$gene_id
+cell_cycle<-read.csv("D:/cell_cycle_genes.csv")
+ordering_genes <- setdiff(ordering_genes, cell_cycle$`Cell cycle related genes(304)`)
+
+HSMM<- setOrderingFilter(HSMM, ordering_genes)
+plot_ordering_genes(HSMM)
+HSMM <- reduceDimension(HSMM,max_components=2)
+HSMM <- orderCells(HSMM, reverse=FALSE)
+pData(HSMM)
+load('D:/lab_cor.Rdata')
+plot_cell_trajectory(HSMM,color_by = "cluster",show_branch_points = F,cell_size = 0.7)+theme_bw()+scale_color_manual(values = pal_colorbrewer_paired)
+plot_cell_trajectory(HSMM,color_by = 'State',show_branch_points = F,cell_size = 0.7)+theme_bw()+scale_color_manual(values = my_cor1)
+HSMM <- orderCells(HSMM, root_state = 2)
+ plot_cell_trajectory(HSMM,color_by = 'Pseudotime',show_branch_points = F,cell_size = 0.7)+theme_bw()+scale_color_gradientn(colours =  colorRampPalette(rev(brewer.pal(10, "Spectral")))(99)) +
+  scale_size(range = c(3,3))
+CombinePlots(list(p1,p2,p3),ncol = 1)
+library(monocle)
+library(tidyverse)
+library(ggridges)
+library(RColorBrewer)
+library(scales)
+plotdf=pData(HSMM)
+library(ggridges)
+ggplot(plotdf, aes(x=Pseudotime,y=cluster,fill = stat(x))) +
+  geom_density_ridges_gradient(scale=1) +
+  geom_vline(xintercept = c(5,10),linetype=2)+
+  scale_fill_gradientn(name="Pseudotime",colors = colorRampPalette(rev(brewer.pal(10, "Spectral")))(99))+
+  scale_y_discrete("")+
+  theme_minimal()+theme(panel.grid = element_blank())
+
+
+Time_diff <- differentialGeneTest(HSMM[ordering_genes,], cores = 1, 
+                                  fullModelFormulaStr = "~sm.ns(Pseudotime)")
+Time_diff$gene_short_name <- row.names(Time_diff)
+#MT <- grep('^MT-',x = row.names(Time_diff),value = T)
+#Time_diff <- Time_diff [!Time_diff$gene_short_name %in% 'MT',]
+library(dplyr)
+Time_genes <- top_n(Time_diff, n = 100, desc(qval)) %>% pull(gene_short_name) %>% as.character()
+library(RColorBrewer)
+Time_genes <- Tcell.markers.top$gene[81:215] [!duplicated(Tcell.markers.top$gene[81:215])]
+plot_pseudotime_heatmap(HSMM[mes.markers.top$gene,], num_clusters=4, show_rownames=T,hmcols = colorRampPalette(rev(brewer.pal(10, "Spectral")))(99))
+plot_genes_branched_heatmap(HSMM[unique(mes.markers.top$gene),], branch_point = 1,num_clusters=4, show_rownames=T,hmcols = colorRampPalette(rev(brewer.pal(10, "Spectral")))(99))
+
+Tcell$celltype <- plyr::mapvalues(Tcell$seurat_clusters,from = c('12','1','8','9','2','5','0','11','10','7','4','6','3'),to = c('FOXP3+ Treg','CD4 Naive','CD4 Naive','CD4 Naive','CD8 Naive','IFNG+ CD8','GZMK+ CD8','GZMB+ CD8','HAVCR2+ CD8','NKT','GZMK+ NK','GZMK+ NK','GZMB+ NK'))
+
+###
+Tcell <- pbmc2 [,pbmc2$celltype %in% c('T cell','NK')]
+Tcell <- CreateSeuratObject(Tcell@assays$RNA@counts [rowSums(as.matrix(Tcell@assays$RNA@counts) > 0) > 10,],meta.data = Tcell@meta.data[, colnames(Tcell@meta.data)[1:3]])
+Tcell <- NormalizeData(Tcell)
+Tcell <- ScaleData(Tcell)
+Tcell <-FindVariableFeatures(Tcell)
+Tcell <- RunPCA(Tcell,features = VariableFeatures(Tcell),npcs = 30,verbose = F)
+library(harmony)
+Tcell <- Tcell %>% 
+  RunHarmony('orig.ident',plot_convergence=TRUE)
+harmony_embeddings <- Embeddings(Tcell,'harmony')
+ElbowPlot(Tcell)
+Tcell <- Tcell %>%
+  RunTSNE(reduction='harmony',dims=1:15)%>%
+  RunUMAP(reduction='harmony',dims=1:15)%>%
+  FindNeighbors(reduction='harmony',dims=1:15) %>%
+  FindClusters(resolution=0.8) %>%
+  identity()
+Tcell <- Tcell %>% 
+  FindClusters(resolution=0.9) %>%
+  identity()
+DimPlot(Tcell,reduction = 'umap',label = T)
+Tcell.markers <- FindAllMarkers(Tcell2,logfc.threshold = log(1.5),test.use = 'wilcox')
+Tcell$celltype <- plyr::mapvalues(Tcell$seurat_clusters,from = c())ICOS
+
+gene_data <- data.frame(t(as.matrix(Tcell2@assays$RNA@data)[c('CD3D','CD4','CD8A','CD7','ZNF683','TOX','EOMES','TBX21','GPR183','LTB','CCR6','ANXA1','CD40LG','CCR7','SELL','LEF1','TCF7','IL2RA','FOXP3','IKZF2','LAG3','TIGIT','PDCD1','HAVCR2','CTLA4','BTLA','GZMA','GZMK','GNLY','NKG7','PRF1','TNF','IFNG','CD28','ICOS','TNFRSF4','CXCR3','TNFRSF9','TNFRSF14','KLRD1','KLRF1','FCGR3A','XCL2','TYROBP'),]),cluster=Tcell2@meta.data$celltype,check.names = F)
+
+library(scRNAtoolVis)
+jjDotPlot(object = Tcell2,
+          gene = c('CD3D','CD4','CD8A','CD7','ZNF683','TOX','EOMES','TBX21','GPR183','LTB','CCR6','ANXA1','CD40LG','CCR7','SELL','LEF1','TCF7', 'BTLA','GZMA','GZMK','GNLY','NKG7','PRF1','TNF','IFNG','CD28','ICOS','TNFRSF4','CXCR3','TNFRSF9','TNFRSF14','KLRD1','KLRF1','FCGR3A','XCL2','TYROBP'),
+          xtree = T,
+          rescale = T,
+          dot.col = c('blue','white','red'),
+          rescale.min = -2,
+          rescale.max = 2,
+          midpoint = 0)
+
+
+jjDotPlot(object = mye2,
+          gene = c('CD86','CXCL9','SPP1','FN1','SIGLEC1','TNF'),
+          xtree = T,
+          rescale = T,
+          dot.col = c('blue','white','red'),
+          rescale.min = -2,
+          rescale.max = 2,
+          midpoint = 0,id = 'celltype')
+
+jjDotPlot(object = mye2,
+          gene = c('CD86','CXCL9','SPP1','FN1','SIGLEC1','TNF'),
+          #xtree = T,
+          #rescale = T,
+          dot.col = c( 'blue','white','red'),
+          #rescale.min = -2,
+          #rescale.max = 2,
+          #midpoint = 0,
+          id = 'celltype')
+
+
+average_data <- aggregate(.~cluster, gene_data, mean)
+cluster_name <- average_data[,1]
+average_data <- apply(average_data[,2:ncol(average_data)],2,as.numeric)
+rownames(average_data) <- cluster_name
+average_data <- t(average_data)
+phmat1 <- t(scale(t(average_data)))
+phmat1[phmat1> 2] <- 2
+phmat1[phmat1 < -2] <- -2
+#degs
+library(pheatmap)
+pheatmap(phmat1,cluster_rows = F,cluster_cols = F,fontsize = 8)
+
+
+
+ #使??Mpath, slingshot, TSCAN ?贫?5??群????时??
+  library(Mpath)
+  library(ggplot2)
+  source('F:/code/function/plot_mpath.R')
+  mpath <- plot_mpath(anno = mac_anno[head_macro,'Cluster',drop=F],data = mpath_data,
+            col = col.use2[11:16], dm = mac_anno[, c('UMAP1','UMAP2')], dim.use = 'UMAP', alpha = 0.3)
+  
+ mpath + theme_bw()+theme(panel.grid = element_blank(), legend.position = 'none')
+ 
+# #slingshot
+ library(slingshot)
+ pca_data <- prcomp(t(mpath_data[rowMeans(mpath_data)>0,]),scale. = T)$x[,1:30]
+
+l <- getLineages(pca_data, as.character(mac_anno[head_macro,'Cluster']))
+ slt <- slingshot(data = mac_anno[head_macro, c('UMAP1','UMAP2')], clusterLabels = as.character(mac_anno[head_macro,'Cluster']),
+lineages = l)
+ 
+ col_map <- col.use2[match(mac_anno$Cluster, names(col.use2))]
+ plot(mac_anno[, c('UMAP1','UMAP2')], col = col_map, pch=16)
+ lines(slt, lwd=2, type = 'lineages',col='black')
+
+
+
+pbmc <- CreateSeuratObject(data,meta.data = anno) 
+pbmc <- ScaleData(pbmc) 
+pbmc <- NormalizeData(pbmc) 
+
+pbmc.markers <- FindAllMarkers(pbmc2,logfc.threshold = log(1.5),test.use = 'wilcox')
+
+library(SCENIC)
+library(GENIE3)
+library(AUCell)
+library(foreach)
+dir.create("SCENIC")
+dir.create("SCENIC/int")
+##准??细??meta??息
+cellInfo <- data.frame(fib3@meta.data)
+colnames(cellInfo)[which(colnames(cellInfo)=="orig.ident")] <- "sample"
+colnames(cellInfo)[which(colnames(cellInfo)=="cluster2")] <- "cluster"
+cellInfo <- cellInfo[,c("sample","cluster")]
+saveRDS(cellInfo, file="./SCENIC/int/cellInfo.Rds")
+##准??????????
+#为?私?省??????源????????取1000??细?????????蛹?
+subcell <- sample(colnames(fib3),1500)
+scRNAsub <- fib3[,subcell]
+saveRDS(scRNAsub, "./SCENIC/int/scRNAsub.rds")
+TCGAexprrMat <- as.matrix(scRNAsub@assays$RNA@counts)
+##???梅???????
+mydbDIR <- "D:/cisTarget_databases/"
+mydbs <- c("hg19-500bp-upstream-7species.mc9nr.feather",
+           "hg19-tss-centered-10kb-7species.mc9nr.feather")
+names(mydbs) <- c("500bp", "10kb")
+scenicOptions <- initializeScenic(org="hgnc", 
+                                  nCores=8,
+                                  dbDir=mydbDIR, 
+                                  dbs = mydbs,
+                                  datasetTitle = "EASC")
+saveRDS(scenicOptions, "./SCENIC/int/scenicOptions.rds")
+
+
+##==转录?????????贫?==##
+##????????
+#???吮?准?腔???????量之??>细????*3%??????1%??细???斜???
+genesKept <- geneFiltering(TCGAexprrMat, scenicOptions, 
+                           minCountsPerGene = 3 * 0.01 * ncol(TCGAexprrMat), 
+                           minSamples = ncol(TCGAexprrMat) * 0.01)
+TCGAexprrMat_filtered <- TCGAexprrMat[genesKept, ]
+##?????????跃???
+runCorrelation(TCGAexprrMat_filtered, scenicOptions)
+##TF-Targets?????曰毓?????
+TCGAexprrMat_filtered_log <- log2(TCGAexprrMat_filtered+1)
+runGenie3(TCGAexprrMat_filtered_log, scenicOptions, nParts = 20)
+##?贫瞎?????模??
+runSCENIC_1_coexNetwork2modules(scenicOptions)
+##?贫?转录???????纾╮egulon??
+scenicOptions <- initializeScenic(org="hgnc", 
+                                  nCores=1,
+                                  dbDir=mydbDIR, 
+                                  dbs = mydbs,
+                                  datasetTitle = "EASC")
+runSCENIC_2_createRegulons(scenicOptions)
+#???洗????????硬???coexMethod=c("w001", "w005", "top50", "top5perTarget", "top10perTarget", "top50perTarget"))
+#默??6?址????墓????????缍????悖???????选???址????约??偌???量
+
+##==regulon?????婪??????踊?==##
+##regulons????AUC值?????????畏???
+TCGAexprrMat_all <- as.matrix(fib3@assays$RNA@counts)
+TCGAexprrMat_all <- log2(TCGAexprrMat_all+1)
+runSCENIC_3_scoreCells(scenicOptions,  TCGAexprrMat_all)
+runSCENIC_4_aucell_binarize(scenicOptions,  TCGAexprrMat_all)
+
+
+####
+ 
+scenic <-  readRDS('D:/Analysis/cesc/cervicalcancermatrix/revised_cesc/int/4.2_binaryRegulonActivity_nonDupl.Rds')
+dim(scenic)
+anno <- fib@meta.data
+anno <- anno[intersect(colnames(scenic),row.names(anno)),]
+scenic <- scenic[,intersect(colnames(scenic),row.names(anno))]
+cor_data <- cor(t(scenic),method = 'spearman')
+hist(rowSums(cor_data>0.2,na.rm = T))
+filter_regulon <- rownames(cor_data)[rowSums(cor_data>0.2,na.rm = T)>3]
+scenic_data <- data.frame(t(scenic),check.names = F)
+scenic_data$cluster <- anno$cluster
+scenic_aggr <- aggregate(.~cluster,scenic_data,mean)
+cell_num <- table(anno$cluster)
+for (i in 1:nrow(scenic_aggr)){
+  cl <- scenic_aggr$cluster[i]
+  num <- cell_num[cl]
+  
+  scenic_aggr[i,2:ncol(scenic_aggr)]<- scenic_aggr[i,2:ncol(scenic_aggr)]/num
+  
+}
+
+regu <- c('EGR1 (315g)',   'CREB3L1 (1261g)', 'ZEB1_extended (799g)',
+          'FOXP2 (204g)', 'PBX1 (380g)', 'GATA2 (265g)', 'KLF4 (178g)', 'MAF_extended (130g)', 'SP5_extended (553g)', 'BHLHE41_extended (361g)',
+          'SREBF1_extended (1531g)', 'ARNTL_extended (29g)', 'SIX2_extended (215g)', 'HOXD11 (57g)', 'NFE2L2_extended (161g)', 'CEBPA (81g)', 'HOXA11_extended (143g)',
+          'RARG (38g)', 'MEIS1 (55g)', 'TWIST2_extended (115g)',
+          'RORA_extended (11g)', 'TCF12_extended (14g)', 'RUNX1_extended (11g)', 'VDR (30g)', 'CREB3_extended (149g)', 'BHLHE22 (24g)', 'TRPS1_extended (15g)',
+          'GLIS3_extended (65g)', 'HIF1A (44g)','FIA (17g)', 'ATF3 (128g)', 'CEBPD (239g)' ,'NFKB2 (34g)', 'FOXO3 (60g)', "HIVEP1 (127g)", "TEAD3_extended (12g)", "FOXC2_extended (281g)", "KLF9_extended (58g)", 'SRF (373g)', 'FOXC1_extend (119g)')
+
+rownames(scenic_aggr) <- scenic_aggr$cluster
+scenic_aggr <- scenic_aggr[,2:ncol(scenic_aggr)]
+phmat <- t(scale(t(scenic_aggr)))
+phmat [phmat>1.5] <- 1.5
+phmat [phmat < -1.5] <- -1.5
+library(pheatmap)
+ 
+pheatmap(t(phmat[,c('EGR1 (315g)', 'ELF1_extended (43g)', 'ISL1 (52g)', 'HOXA10_extended (170g)', 'CREB3L1 (1261g)', 'ZEB1_extended (799g)',
+                    'FOXP2 (204g)', 'PBX1 (380g)', 'GATA2 (265g)', 'KLF4 (178g)', 'MAF_extended (130g)', 'SP5_extended (553g)', 'BHLHE41_extended (361g)',
+                    'SREBF1_extended (1531g)', 'ARNTL_extended (29g)', 'SIX2_extended (215g)', 'HOXD11 (57g)', 'NFE2L2_extended (161g)', 'CEBPA (81g)', 'HOXA11_extended (143g)',
+                    'RARG (38g)', 'MEIS1 (55g)', 'TWIST2_extended (115g)',
+                    'RORA_extended (11g)', 'TCF12_extended (14g)', 'RUNX1_extended (11g)', 'VDR (30g)', 'CREB3_extended (149g)', 'BHLHE22 (24g)', 'TRPS1_extended (15g)',
+                    'GLIS3_extended (65g)', 'HIF1A (44g)',
+                    "NR3C1 (3742g)", "FOXP1 (25g)", "EPAS1 (57g)", 'MEF2C (537g)', 'ETS1 (2013g)', 'ETV6 (959g)', 'IRF3 (129g)', 'HES5_extended (17g)','HOXA11_extended (143g)', 'HOXA7_extended (12g)', "PML_extended (1716g)", 'PRDM1 (22g)', 'FOSL2_extended (450g)')]),show_rownames = T,show_colnames = T,cluster_rows = T,cluster_cols = F)
+
+
+
+
+p1 <- data.frame(ggData[cell,],TCF4=scenic[grep('TCF4',rownames(scenic)),cell]) %>% ggplot(aes(x=tSNE_1, y=tSNE_2,col=TCF4))+geom_point(size=0.4)+
+  scale_color_gradientn(colours = colorRampPalette(c('grey','red'))(10))+theme_classic()
+
+
+ggpubr::ggarrange(plotlist = list(p2,p5,p3,p6),ncol = 2,nrow = 2)
+
+
+annot <- epi@meta.data
+cell_num <- table(as.character(annot$orig.ident))
+num_table <- table(annot$orig.ident, annot$cluster)[names(cell_num),]
+num_table <- data.frame(num_table/as.numeric(cell_num))
+names(num_table) <- c('sample','cluster','proportion')
+
+library(tidyr)
+wide3<-spread(num_table,cluster,proportion)
+row.names(wide3) <- wide3$sample
+wide3<- wide3 [,-1]
+
+write.csv(file = './wide1.csv',wide1)
+write.csv(file = './wide2.csv',wide2)
+write.csv(file = './wide3.csv',wide3)
+wide <- read.csv(file = './wide.csv',header = T)
+row.names(wide) <- wide$锘縓
+library(ggpubr)
+wide <- wide[,-1]
+wide$batch <- plyr::mapvalues(x = row.names(wide),from  = c(  "pbmc.17T" ,"pbmc.20T",   "pbmc.23T" ,"pbmc.24F", "pbmc.24T" , "pbmc.25T",  "pbmc.51T", "pbmc.52T", "pbmc.53T", "pbmc.54T","pbmc.60TS",'pbmc.61TS'),to = 
+                                     c(  "ICC" , "ICC" ,"ICC",   "ICC", "ICC" ,  "ICC", "HCC", "HCC", "HCC", "HCC", "ICC", "HCC") )
+
+wide$batch <- factor(wide$batch,levels = c( 'Noraml','Adjacent','HCC','ICC'))
+p1 <- ggscatter(wide, x = "TREM2..Mac", y = "CD8.Exha",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = my36colors,   # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+p2 <- ggscatter(wide, x = "TREM2..Mac", y = "CD8.Cyto",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = my36colors,  # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+p3 <- ggscatter(wide, x = "TREM2..Mac", y = "NK.XCL2",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line",  palette = my36colors, # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+
+p4 <- ggscatter(wide, x = "TREM2..Mac", y = "Treg",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = my36colors,  # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+p5 <- ggscatter(wide, x = "LAMP3..DC", y = "CD8.Exha",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = my36colors,   # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+p6 <- ggscatter(wide, x = "LAMP3..DC", y = "CD8.Cyto",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = my36colors,  # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+p7 <- ggscatter(wide, x = "LAMP3..DC", y = "NK.XCL2",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line",  palette = my36colors, # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+
+p8 <- ggscatter(wide, x = "LAMP3..DC", y = "Treg",
+                color = "batch",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = my36colors,  # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+ggpubr::ggarrange(p1,p4,p2,p3,p5,p8,p6,p7,ncol = 4,nrow = 2)
+
+sp <- ggscatter(wide, x = "TREM2..Mac", y = "Treg",
+                color = "batch", palette = "jco",
+                add = "reg.line", conf.int = TRUE)
+sp + stat_cor(aes(color = batch))
+
+
+
+
+
+
+
+
+#????????要??????5??????????????cox?毓?????
+covariates <- c("age", "sex",  "ph.karno", "ph.ecog", "wt.loss")
+#?直???每一????量???????????????墓?式
+univ_formulas <- sapply(covariates,
+                        function(x) as.formula(paste('Surv(time, status)~', x)))
+
+
+
+#??取HR??95%??????????p值
+univ_results <- lapply(univ_models,
+                       function(x){ 
+                         x <- summary(x)
+                         #??取p值
+                         p.value<-signif(x$wald["pvalue"], digits=2)
+                         #??取HR
+                         HR <-signif(x$coef[2], digits=2);
+                         #??取95%????????
+                         HR.confint.lower <- signif(x$conf.int[,"lower .95"], 2)
+                         HR.confint.upper <- signif(x$conf.int[,"upper .95"],2)
+                         HR <- paste0(HR, " (", 
+                                      HR.confint.lower, "-", HR.confint.upper, ")")
+                         res<-c(p.value,HR)
+                         names(res)<-c("p.value","HR (95% CI for HR)")
+                         return(res)
+                       })
+#转???????菘颍?转??
+res <- t(as.data.frame(univ_results, check.names = FALSE))
+as.data.frame(res)
+write.table(file="univariate_cox_result.txt",as.data.frame(res),quote=F,sep="\t")
+
+
+
+res.cox <- coxph(Surv(time, status) ~ age + sex + ph.karno + ph.ecog, data =  lung)
+x <- summary(res.cox)
+pvalue=signif(as.matrix(x$coefficients)[,5],2)
+HR=signif(as.matrix(x$coefficients)[,2],2)
+low=signif(x$conf.int[,3],2)
+high=signif(x$conf.int[,4],2)
+
+multi_res=data.frame(p.value=pvalue,
+                     HR=paste(HR," (",low,"-",high,")",sep=""),
+                     stringsAsFactors = F
+)
+multi_res
+write.table(file="multivariate_cox_result.txt",multi_res,quote=F,sep="\t")
+dfm <- read.table(file = 'D:/Analysis/cesc/survival.table.txt')
+dfm <- data.frame(x$coefficients)
+dfm$x <- row.names(dfm)
+dfm$Survival = factor(ifelse(dfm$Pr...z.. < 0.05 & abs(dfm$z) >= 2, ifelse(dfm$z>= 2 ,'Worse','Better'),'NoSignifi'),levels=c('Worse','Better','NoSignifi'))
+
+
+ggdotchart(dfm, x = "x", y = "z",
+           color = "Survival",                                # ????cyl??????色
+           palette = c('#F5A118','#18499E','grey'), # ?薷???色
+           sorting = "descending",                      
+           add = "segments",                             # ???影???
+           add.params = list(color = "black", size = 1,lty=2),#?谋????硬???
+           rotate = F,                                # ????转为??直
+           group = "Survival",                                
+           dot.size = 6,                                 # ?谋????拇?小
+           font.label = list(color = "white", size = 9, 
+                             vjust = 0.5),               # ????label????
+           ggtheme = theme_pubr(),                        # ?谋?????
+           xlab=""
+) +theme_bw() +  geom_hline(yintercept = c(-2,2),lty=2,col="black",lwd=0.5)  +theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+#### 
+library(survival)
+library(survminer)
+library(tidyverse)
+library(rtracklayer)
+library(tibble)
+TCGAexpr <- read.delim("D:/TCGA/data/TCGA-LIHC.htseq_fpkm.tsv.gz", check.names=F)
+phe <- read.delim("D:/TCGA/data/TCGA-LIHC.GDC_phenotype.tsv.gz", check.names=F)
+row.names(phe) <- phe$submitter_id.samples
+phe <- phe [,c('primary_diagnosis.diagnoses','gender.demographic', 'age_at_initial_pathologic_diagnosis')]
+colnames(phe) <- c('pathology','gender','age')
+phe$patient <- row.names(phe)
+TCGAclin <- read.delim("D:/TCGA/data/TCGA-LIHC.survival.tsv", check.names=F)
+rownames(TCGAclin) <- TCGAclin$sample
+colnames(TCGAclin) <- c('ID','status','sample','os')
+TCGAclin <- merge(TCGAclin,phe,by='patient')
+rownames(TCGAclin) <- TCGAclin$patient
+anno$patient <- row.names(anno)
+TCGAclin <- merge(TCGAclin,anno,by='patient')
+rownames(TCGAclin) <- TCGAclin$patient
+
+
+id.annota <- read.delim("D:/TCGA/data/gencode.v22.annotation.gene.probeMap", check.names=F)
+id.annota <- id.annota[, 1:2]
+TCGAexpr <- merge(id.annota, TCGAexpr, by.x="id", by.y="Ensembl_ID")
+TCGAexpr <- aggregate(TCGAexpr[,-c(1,2)], list(TCGAexpr$gene), FUN=sum)
+TCGAexpr <- column_to_rownames(TCGAexpr,"Group.1")
+#???吮???量???偷幕??颍??俜???????量
+TCGAexpr <- TCGAexpr[rowSums(TCGAexpr)>10, ] %>% as.matrix()
+epi.top <- epi.markers %>% group_by(cluster) %>% filter(avg_log2FC >0  & p_val < 0.05) %>% top_n(30,wt = avg_log2FC) ### EPI5 (top20) ?????? counts EPI1,2 (top100 counts)
+tcell.top <- tcell.markers %>% group_by(cluster) %>% filter(avg_log2FC >0  & p_val < 0.05) %>% top_n(30,wt = avg_log2FC) 
+mye.top <- myeloid.markers %>% group_by(cluster) %>% filter(avg_log2FC >0.5  & p_val < 0.05) %>% top_n(30,wt = avg_log2FC) 
+markers <-  rbind(mye.top,tcell.top,epi.markers.top)
+markers$cluster <- plyr::mapvalues(markers$cluster,from = levels(markers$cluster),
+                                   
+                                   to = c("EPI_1",          "EPI_2"    ,      "EPI_3"  ,        "EPI_4"   ,       "EPI_5"   ,       "EPI_6"    ,      "EPI_7"    ,      "EPI_8"      ,    
+                                          "EPI_9"   ,       "Treg" ,         
+                                                                     "CD4_Naive"  ,    "CD8_Naive",      "CD8_Cyto"       ,"CD8_PreExha"  ,  "CD8_Exha"  ,     "CD8_MT"  ,       "NKT"      ,      "NK_FCGR3A"   ,   "NK_CL2"    ,    "MARCO_Mac"   , 
+                                                                     "TREM2_Mac" ,    "C1QC_Mac"    ,  "CD1C_DC"    ,   "LAMP3_DC"     , "CLEC9A_DC"    , "CD16_Mono"     ,"CD14_CD16_Mono" ,"CD14_Mono"  ))
+TFHset = list(markers[markers$cluster %in% levels(markers$cluster)[1] ,]$gene, 
+              markers[markers$cluster %in% levels(markers$cluster)[2] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[3] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[4] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[5] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[6] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[7] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[8] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[9] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[10] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[11] ,]$gene, 
+              markers[markers$cluster %in% levels(markers$cluster)[12] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[13] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[14] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[15] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[16] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[17] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[18] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[19] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[20] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[21] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[22] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[23] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[24] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[25] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[26] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[27] ,]$gene,
+              markers[markers$cluster %in% levels(markers$cluster)[28] ,]$gene,markers[markers$cluster %in% levels(markers$cluster)[29] ,]$gene)
+names(TFHset) <-  c( "MARCO_Mac"   , 'FOLR2_Mac',
+                     "TREM2_Mac" ,    "C1QC_Mac"    ,  "CD1C_DC"    ,   "LAMP3_DC"     , "CLEC9A_DC"    , "CD16_Mono"     ,"CD14_CD16_Mono" ,"CD14_Mono" ,"Treg" ,         
+                     "CD4_Naive"  ,    "CD8_Naive",      "CD8_Cyto"       ,"CD8_PreExha"  ,  "CD8_Exha"  ,     "CD8_MT"  ,       "NKT"      ,      "NK_FCGR3A"   ,   "NK_CL2"
+                     , 'EPI_1',          'EPI_2',          'EPI_3',          'EPI_4',          'EPI_5',          'EPI_6',          'EPI_7',          'EPI_8',           'EPI_9' )
+library(GSVA)
+ES <- gsva(as.matrix(TCGAexpr), TFHset)
+ES <- data.frame(t(ES), check.names=F)
+ES$patient <- rownames(ES)
+
+library(ConsensusClusterPlus)
+title=tempdir()
+results = ConsensusClusterPlus(ES,maxK=3,reps=50,pItem=0.8,pFeature=1,
+                               title='D:/Intrahepatic_cholangiocarcinoma_matrix/nature/',clusterAlg="hc",distance="pearson",seed=1262118388.71279,plot="png")
+anno <- data.frame(results[[3]]$consensusClass)
+colnames(anno) <- 'cluster'
+rownames(anno)=rownames(ES)
+library(pheatmap)
+pheatmap(t(ES))
+
+anno$cluster <- factor(anno$cluster,levels = c('1','2','3'))
+pheatmap::pheatmap(t(ES),show_colnames =F,show_rownames = T, cluster_cols = T,
+                   annotation_col=anno,
+                   color = colorRampPalette(c("navy", "white", "firebrick3"))(50)) 
+
+
+
+TCGAclin2 <- merge(TCGAclin, ES, by ="patient")
+TCGAclin2$type <- ifelse(substr(TCGAclin2$patient,14,15) < 10,'tumor','normal' )
+TCGAclin3 <- TCGAclin2[ TCGAclin2$type %in% 'tumor',]
+TCGAclin4 <- na.omit(TCGAclin3)
+
+tpm<-data.frame(t(TCGAexpr), check.names=F)
+cor_matrix <- tpm[, colSums(tpm > 0) > 3]
+# cor_matrix_TREM2 <- cor(TACS$plot_df[, "TREM2_score", drop = F], cor_matrix, method = "spearman")
+cor_matrix_CXCL9 <- cor(cor_matrix[,"CXCL9"], cor_matrix, method = "spearman")
+cor_matrix_CXCL9 <- t(cor_matrix_CXCL9)
+# matrix_magic_t_scaled <- t(apply(cor_matrix, 2, scale))
+# matrix_magic_t_scaled <- MinMax(matrix_magic_t_scaled, min = -2, max = 2)
+tmp <- cor_matrix_CXCL9[cor_matrix_CXCL9 > 0.5 | cor_matrix_CXCL9 < -0.5, ]
+length(tmp)
+sort(tmp)
+hist(tmp, breaks = 50)
+
+genes_cor_CXCL9 <- sort(cor_matrix_CXCL9[,1], decreasing = T) [1:150]
+genes_uncor_CXCL9 <- sort(cor_matrix_CXCL9[,1], decreasing = F)[1:50]
+
+ggdata_cor <- data.frame(order = 1:100, gene_cor = c(names(genes_cor_CXCL9)), 
+                         Correlation_coefficient = c(genes_cor_CXCL9))
+
+
+ggdata_cor <- data.frame(order = 1:11, gene_cor = c('CXCL11','TIGIT','ICOS','CXCR3','CXCR6','PDCD1','CD247','HAVCR2','LAG3','CXCL13','LAYN'), 
+                         Correlation_coefficient = c(genes_cor_CXCL9[c('CXCL11','TIGIT','ICOS','CXCR3','CXCR6','PDCD1','CD247','HAVCR2','LAG3','CXCL13','LAYN')]))
+library(ggrepel)
+library(ggplot2)
+
+ggplot(ggdata_cor, mapping = aes(x = order, y = Correlation_coefficient,label = gene_cor)) + 
+  geom_bar(width = 0.9, stat = "identity", fill = "lightblue") +
+  # geom_label_repel()+
+  labs(x = NULL, y = "Correlation_coefficient", title = "Genes related with CXCL9") +  
+  theme(axis.ticks.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.line.x = element_blank(),
+        axis.title.y = element_text(), 
+        strip.background = element_rect(fill = NA, colour = NA),
+        strip.placement = "inside",
+        strip.text = element_text(face = "bold.italic")) + 
+  geom_hline(yintercept = 0, colour = "black", size = 0.5) +
+  geom_text(size = 4,fontface="bold.italic", angle = 90)
+
+
+
+anno <- data.frame(row.names(tpm))
+colnames(anno)<- 'sample'
+row.names(anno) <- anno$sample
+anno$type <- ifelse(tpm[,'CXCL9']>median(tpm[,'CXCL9']),'CXCL9_high','CXCL9_low')
+anno <- anno[,'type',drop=F]
+
+library(limma)
+design=model.matrix(~factor( anno$type ))
+fit=lmFit(data.frame(TCGAexpr),design)
+fit=eBayes(fit)
+## ??????limma???梅???一?址?式 
+options(digits = 4) #????全?值???????效位??为4
+#topTable(fit,coef=2,adjust='BH') 
+topTable(fit,coef=2,adjust='BH') 
+## ???????????梅?????????????????指??????两?????斜冉?
+
+design <- model.matrix(~0+factor(anno$type))
+colnames(design)=levels(factor(anno$type))
+head(design)
+rownames(design)=colnames(TCGAexpr)
+design
+contrast.matrix<-makeContrasts("CXCL9_high-CXCL9_low",
+                               levels = design)
+contrast.matrix ##??????????????????要?? Tumor ???? Normal ???胁????????冉?
+
+deg = function(exprSet,design,contrast.matrix){
+  ##step1
+  fit <- lmFit(exprSet,design)
+  ##step2
+  fit2 <- contrasts.fit(fit, contrast.matrix) 
+  ##??一??????要?????铱??????锌???效??
+  
+  fit2 <- eBayes(fit2)  ## default no trend !!!
+  ##eBayes() with trend=TRUE
+  ##step3
+  tempOutput = topTable(fit2, coef=1, n=Inf)
+  nrDEG = na.omit(tempOutput) 
+  #write.csv(nrDEG2,"limma_notrend.results.csv",quote = F)
+  head(nrDEG)
+  return(nrDEG)
+}
+
+deg = deg(data.frame(TCGAexpr),design,contrast.matrix)
+
+head(deg)
+
+Dat <- data
+Dat$threshold = factor(ifelse(Dat$p_val < 0.05 & abs(Dat$avg_log2FC) >= 1, ifelse(Dat$logFC>=1 ,'Up','Down'),'NoSignifi'),levels=c('Up','Down','NoSignifi'))
+Dat$Gene <- rownames(Dat)
+library(ggrepel)
+ggplot(Dat,aes(x=avg_log2FC,y=-log10(p_val),color=threshold))+
+  geom_point()+
+  scale_color_manual(values=c("#DC143C","#00008B","#808080"))+#确????????色
+  geom_text_repel(
+    data = Dat[Dat$p_val<0.05&abs(Dat$avg_log2FC)>1,],
+    aes(label = Gene),
+    size = 5,
+    segment.color = "black", show.legend = FALSE )+#???庸?注?牡??幕?????
+  theme_bw()+#?薷?图片????
+  theme(
+    legend.title = element_blank() 
+  )+
+  ylab('-log10 (p-adj)')+#?薷?y??????
+  xlab('log2 (FoldChange)')+#?薷?x??????
+  geom_vline(xintercept=c(-1,1),lty=3,col="black",lwd=0.5) + 
+  geom_hline(yintercept = -log10(0.05),lty=3,col="black",lwd=0.5) 
+
+
+
+
+data <- TCGAexpr[c( 'PDCD1','TIGIT','LAG3','CD38', 'CD274','CXCR3','CXCR6','ICOS','CTLA4'  ),]
+data <- log2(data+0.001)
+range(data) 
+data[data> 2.5] <-2.5
+data[data < -2.5] <- -2.5
+
+
+pheatmap::pheatmap(t(ES),show_colnames =F,show_rownames = T, cluster_cols = T,
+                   annotation_col=su[,2,drop=F],
+                   color = colorRampPalette(c("navy", "white", "firebrick3"))(50))  
+  
+  
+fit <- survfit(Surv(os,status) ~ cluster,  # ???????????? 
+               data = TCGAclin) 
+ggsurvplot(fit, data = TCGAclin4, conf.int=F, pval=TRUE,surv.median.line = 'hv' ,palette = c('#18499E','#F5A118','#E7211A'))
+compar <- list(c(1,2),c(1,3),c(2,3))
+
+p1 <- ggboxplot(TCGAclin4 , x = "cluster", y = "EPI_1", palette    =  c('#18499E','#F5A118','#E7211A'), add = "jitter",color = 'cluster') +theme(axis.text.x = element_text(angle = 45, hjust = 1))+stat_compare_means(comparisons = compar)  +theme(legend.position = 'none')
+p2 <- ggboxplot(TCGAclin4 , x = "cluster", y = "EPI_4", palette   =  c('#18499E','#F5A118','#E7211A'), add = "jitter",color = 'cluster') +theme(axis.text.x = element_text(angle = 45, hjust = 1))+stat_compare_means(comparisons = compar)  +theme(legend.position = 'none')
+p3 <- ggboxplot(TCGAclin4 , x = "cluster", y = "Treg", palette    =  c('#18499E','#F5A118','#E7211A'), add = "jitter",color = 'cluster') +theme(axis.text.x = element_text(angle = 45, hjust = 1))+stat_compare_means(comparisons = compar)  +theme(legend.position = 'none')
+p4 <- ggboxplot(TCGAclin4 , x = "cluster", y = "TREM2_Mac", palette    =  c('#18499E','#F5A118','#E7211A'), add = "jitter",color = 'cluster') +theme(axis.text.x = element_text(angle = 45, hjust = 1))+stat_compare_means(comparisons = compar)  +theme(legend.position = 'none')
+p5 <- ggboxplot(TCGAclin4 , x = "cluster", y = "CD8_Exha", palette    =  c('#18499E','#F5A118','#E7211A'), add = "jitter",color = 'cluster') +theme(axis.text.x = element_text(angle = 45, hjust = 1))+stat_compare_means(comparisons = compar)  +theme(legend.position = 'none')
+p6 <- ggboxplot(TCGAclin4 , x = "cluster", y = "LAMP3_DC", palette   =  c('#18499E','#F5A118','#E7211A'), add = "jitter",color = 'cluster') +theme(axis.text.x = element_text(angle = 45, hjust = 1))+stat_compare_means(comparisons = compar)  +theme(legend.position = 'none')
+ggpubr::ggarrange(p1,p2,p3,p4 ,p5,p6,nrow = 2,ncol =3)
+
+p1 <- ggscatter(TCGAclin4, x = "TREM2_Mac", y = "Treg",
+                color = "cluster",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = c('#18499E','#F5A118','#E7211A'),   # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+p2 <- ggscatter(TCGAclin4, x = "TREM2_Mac", y = "CD8_Exha",
+                color = "cluster",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = c('#18499E','#F5A118','#E7211A'),   # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+
+p3 <- ggscatter(TCGAclin4, x = "LAMP3_DC", y = "Treg",
+                color = "cluster",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = c('#18499E','#F5A118','#E7211A'),   # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+
+p4 <- ggscatter(TCGAclin4, x = "LAMP3_DC", y = "CD8_Exha",
+                color = "cluster",  size = 3, # Points color, shape and size
+                add = "reg.line", palette = c('#18499E','#F5A118','#E7211A'),   # Add regressin line
+                add.params = list(color = "blue", fill = "lightgray"), # Customize reg. line
+                conf.int = TRUE, # Add confidence interval
+                cor.coef = TRUE, # Add correlation coefficient. see ?stat_cor
+                cor.coeff.args = list(method = "pearson",   label.sep = "\n")) 
+ggpubr::ggarrange(p1,p2,p3,p4 ,nrow = 2,ncol =2)
+
+TCGAclin4$gender <- factor(TCGAclin4$gender)
+TCGAclin4$age <- factor(TCGAclin4$age)
+
+#res.cox <- coxph(Surv(os, status) ~ APOE_Mac+CCL20_Mac+CD16_NK+CD1C_DC+CD4_Naive+CD56_NK+CD8_Naive+CLEC9A_DC+Epi1+Epi2+Epi3+Epi4+Epi5+Epi6+Epi7+Epi8+Epi9+Epi10+exhausted_CD8_T+FCN1_M_MDSC+ GJA4_EC+GZMK_CD8_T+IFIT_CD8_T+IFIT_CD8_T+LAMP3_DC+mCAF1+mCAF2+mCAF3+MHChigh_EC+pDC+PODXL_EC+Proliferating_T+Th17+TNFRSF9high_Treg+TNFRSF9low_Treg+vCAF1+vCAF2+vCAF3+vCAF4+ZNF683_CD8_T, data =TCGAclin3)
+
+res.cox1 <- coxph(Surv(os, status) ~ EPI_1+gender +age , data =TCGAclin4)
+res.cox2 <- coxph(Surv(os, status) ~ EPI_2+gender +age , data =TCGAclin4)
+res.cox3 <- coxph(Surv(os, status) ~ EPI_3+gender +age , data =TCGAclin4)
+res.cox4 <- coxph(Surv(os, status) ~ EPI_4 +gender +age , data =TCGAclin4)
+res.cox5 <- coxph(Surv(os, status) ~ EPI_5+gender +age , data =TCGAclin4)
+res.cox6 <- coxph(Surv(os, status) ~ EPI_6+gender +age , data =TCGAclin4)
+res.cox7 <- coxph(Surv(os, status) ~ EPI_7+gender +age , data =TCGAclin4)
+res.cox8 <- coxph(Surv(os, status) ~ EPI_8+gender +age , data =TCGAclin4)
+res.cox9 <- coxph(Surv(os, status) ~ EPI_9+gender +age , data =TCGAclin4)
+res.cox10 <- coxph(Surv(os, status) ~ Treg+gender +age , data =TCGAclin4)
+res.cox11 <- coxph(Surv(os, status) ~ CD4_Naive+gender +age , data =TCGAclin4)
+res.cox12 <- coxph(Surv(os, status) ~ CD8_Naive+gender +age , data =TCGAclin4)
+res.cox13 <- coxph(Surv(os, status) ~ CD8_Cyto+gender +age , data =TCGAclin4)
+res.cox14 <- coxph(Surv(os, status) ~ CD8_PreExha+gender +age , data =TCGAclin4)
+res.cox15 <- coxph(Surv(os, status) ~ CD8_Exha+gender +age , data =TCGAclin4)
+res.cox16 <- coxph(Surv(os, status) ~ CD8_MT+gender +age , data =TCGAclin4)
+res.cox17 <- coxph(Surv(os, status) ~ NKT+gender +age , data =TCGAclin3)
+res.cox18 <- coxph(Surv(os, status) ~ NK_FCGR3A+gender +age , data =TCGAclin4)
+res.cox19 <- coxph(Surv(os, status) ~ NK_CL2+gender +age , data =TCGAclin4)
+res.cox20 <- coxph(Surv(os, status) ~ MARCO_Mac+gender +age , data =TCGAclin4)
+res.cox21 <- coxph(Surv(os, status) ~ TREM2_Mac+gender +age , data =TCGAclin4)
+res.cox22 <- coxph(Surv(os, status) ~ C1QC_Mac+gender +age , data =TCGAclin4)
+res.cox23 <- coxph(Surv(os, status) ~ CD1C_DC+gender +age , data =TCGAclin4)
+res.cox24 <- coxph(Surv(os, status) ~ LAMP3_DC+gender +age , data =TCGAclin4)
+res.cox25 <- coxph(Surv(os, status) ~ CLEC9A_DC+gender +age , data =TCGAclin4)
+res.cox26 <- coxph(Surv(os, status) ~ CD16_Mono+gender +age , data =TCGAclin4)
+res.cox27 <- coxph(Surv(os, status) ~ CD14_CD16_Mono+gender +age , data =TCGAclin4)
+res.cox28 <- coxph(Surv(os, status) ~ CD14_Mono+gender +age , data =TCGAclin4)
+ 
+
+dfm1 <- data.frame(summary(res.cox1)$coefficients) [1,]
+dfm2 <- data.frame(summary(res.cox2)$coefficients) [1,]
+dfm3 <- data.frame(summary(res.cox3)$coefficients) [1,]
+dfm4 <- data.frame(summary(res.cox4)$coefficients) [1,]
+dfm5 <- data.frame(summary(res.cox5)$coefficients) [1,]
+dfm6 <- data.frame(summary(res.cox6)$coefficients) [1,]
+dfm7 <- data.frame(summary(res.cox7)$coefficients) [1,]
+dfm8 <- data.frame(summary(res.cox8)$coefficients) [1,]
+dfm9 <- data.frame(summary(res.cox9)$coefficients) [1,]
+dfm10 <- data.frame(summary(res.cox10)$coefficients) [1,]
+dfm11 <- data.frame(summary(res.cox11)$coefficients) [1,]
+dfm12 <- data.frame(summary(res.cox12)$coefficients) [1,]
+dfm13 <- data.frame(summary(res.cox13)$coefficients) [1,]
+dfm14 <- data.frame(summary(res.cox14)$coefficients) [1,]
+dfm15 <- data.frame(summary(res.cox15)$coefficients) [1,]
+dfm16 <- data.frame(summary(res.cox16)$coefficients) [1,]
+dfm17 <- data.frame(summary(res.cox17)$coefficients) [1,]
+dfm18 <- data.frame(summary(res.cox18)$coefficients) [1,]
+dfm19 <- data.frame(summary(res.cox19)$coefficients) [1,]
+dfm20 <- data.frame(summary(res.cox20)$coefficients) [1,]
+dfm21 <- data.frame(summary(res.cox21)$coefficients) [1,]
+dfm22 <- data.frame(summary(res.cox22)$coefficients) [1,]
+dfm23 <- data.frame(summary(res.cox23)$coefficients) [1,]
+dfm24 <- data.frame(summary(res.cox24)$coefficients) [1,]
+dfm25 <- data.frame(summary(res.cox25)$coefficients) [1,]
+dfm26 <- data.frame(summary(res.cox26)$coefficients) [1,]
+dfm27 <- data.frame(summary(res.cox27)$coefficients) [1,]
+dfm28 <- data.frame(summary(res.cox28)$coefficients) [1,]
+ 
+dfm <- rbind(dfm1,dfm2,dfm3,dfm4,dfm5,dfm6,dfm7,dfm8,dfm9,dfm10,dfm11,dfm12,dfm13,dfm14,dfm15,dfm16,dfm17,dfm18,dfm19,dfm20,
+             dfm21,dfm22,dfm23,dfm24,dfm25,dfm26,dfm27,dfm28 )
+
+
+write.table(file = './survival.table.txt',dfm)
+dfm <-read.table(file = './survival.table.txt')
+
+###
+sig_tme<-calculate_sig_score(pdata           = NULL,
+                             eset            = TCGAexpr,
+                             signature       = TFHset,
+                             method          = "zscore",
+                             mini_gene_count = 5)
+
+dfm1 <- data.frame(summary(res.cox1)$coefficients) [1,]sig_tme$patient <- sig_tme$ID
+row.names(sig_tme) <- sig_tme$ID
+sig_tme <- sig_tme [intersect(sig_tme$ID , TCGAclin$patient),]
+TCGAclin <- TCGAclin [intersect(sig_tme$ID , TCGAclin$patient),]
+TCGAclin2 <- merge(TCGAclin, sig_tme, by ="patient")
+TCGAclin2$type <- ifelse(substr(TCGAclin2$patient,14,15) < 10,'tumor','normal' )
+TCGAclin3 <- TCGAclin2[ TCGAclin2$type %in% 'tumor',]
+
+res.cox <- coxph(Surv(os, status) ~ APOE_Mac+CCL20_Mac+CD16_NK+CD1C_DC+CD4_Naive+CD56_NK+CD8_Naive+CLEC9A_DC+Epi1+Epi2+Epi3+Epi4+Epi5+Epi6+Epi7+Epi8+Epi9+Epi10+exhausted_CD8_T+
+                   FCN1_M_MDSC+ GJA4_EC+GZMK_CD8_T+IFIT_CD8_T+IFIT_CD8_T+LAMP3_DC+mCAF1+mCAF2+mCAF3+MHChigh_EC+pDC+PODXL_EC+Proliferating_T+Th17+TNFRSF9high_Treg+TNFRSF9low_Treg+vCAF1+vCAF2+vCAF3+vCAF4+ZNF683_CD8_T, data =TCGAclin3)
+res.cox <- coxph(Surv(os, status) ~ APOE_Mac+CCL20_Mac+CD16_NK+CD1C_DC+CD4_Naive+CD56_NK+ CLEC9A_DC+Epi1  +Epi4+Epi5+Epi6+Epi7+Epi8+Epi9+Epi10+exhausted_CD8_T+
+                   FCN1_M_MDSC+ GJA4_EC+GZMK_CD8_T+IFIT_CD8_T+IFIT_CD8_T+LAMP3_DC+mCAF1+mCAF2+mCAF3+MHChigh_EC+pDC+PODXL_EC+Proliferating_T+Th17+TNFRSF9high_Treg+ vCAF1+vCAF2+vCAF3+vCAF4+ZNF683_CD8_T, data =  TCGAclin3)
+
+x <- summary(res.cox)
+#pvalue=signif(as.matrix(x$coefficients)[,5],2)
+#HR=signif(as.matrix(x$coefficients)[,2],2)
+#low=signif(x$conf.int[,3],2)
+#high=signif(x$conf.int[,4],2)
+
+#multi_res=data.frame(p.value=pvalue,
+#HR=paste(HR," (",low,"-",high,")",sep=""),
+#stringsAsFactors = F)
+#multi_res
+#write.table(file="multivariate_cox_result.txt",multi_res,quote=F,sep="\t")
+
+dfm <- data.frame(x$coefficients)
+dfm$x <- row.names(dfm)
+
+dfm$Weighed.Z.Score <- dfm$z
+dfm$Survival = factor(ifelse(dfm$Pr...z.. < 0.05 & abs(dfm$Weighed.Z.Score) >= 2, ifelse(dfm$Weighed.Z.Score>= 2 ,'Worse','Better'),'NoSignifi'),levels=c('Worse','Better','NoSignifi'))
+dfm$Survival <- factor(dfm$Survival,levels = c('Worse','Better','NoSignifi'))
+ggdotchart(dfm, x = "x", y = "Weighed.Z.Score",
+           color = "Survival",                                # ????cyl??????色
+           palette = c('#F5A118','#18499E','grey'), # ?薷???色
+           #sorting = "descending",                      
+           add = "segments",                             # ???影???
+           add.params = list(color = "black", size = 1,lty=2),#?谋????硬???
+           rotate = F,                                # ????转为??直
+           group = "Survival",                                
+           dot.size = 6,                                 # ?谋????拇?小
+           font.label = list(color = "white", size = 9, 
+                             vjust = 0.5),               # ????label????
+           ggtheme = theme_pubr(),                        # ?谋?????
+           xlab=""
+) +theme_bw() +  geom_hline(yintercept = c(-2,2),lty=2,col="black",lwd=0.5) +theme(legend.position="right",axis.text.x = element_text(angle = 45, hjust = 1))
+
+
+
+
+
+
+
+tpm2 <- tpm[,c('FN1','SPP1','SIGLEC1','TNF','FOLR2','TREM2')]
+tpm2$ID <- row.names(tpm2)
+tpm3 <- tpm2 [intersect(row.names(tpm2),row.names(TCGAclin)),]
+TCGAclin2 <- TCGAclin[intersect(row.names(tpm2),row.names(TCGAclin)),]
+
+TCGAclin3 <- merge(TCGAclin2,tpm3,by='ID')
+library(survminer)
+
+
+cut <- surv_cutpoint(
+  TCGAclin3,
+  time = "os",
+  event = "status",
+  variables =c('FN1','SPP1','SIGLEC1','TNF','FOLR2','TREM2') 
+)
+
+
+dat <- surv_categorize(cut)
+head(dat)
+library(survival)
+fit <- survfit(Surv(os,status) ~ TREM2 ,
+               data = dat)
+ggsurvplot(fit, conf.int=F, pval=TRUE,surv.median.line = 'hv',palette = c(my_cor2[2],my_cor2[1]),risk.table = F,pval.method = T,cumevents =F,cumcensor = F,ggtheme = theme_bw()) 
+
+###myeloid
+
+
+
+su <- TCGAexpr[c('TREM2','FOLR2','C1QC','MARCO','GZMA','GZMK','GZMB','GZMM','PRF1','IFNG','TOX','TCF7','KLRD1','KLRB1','KLRF1','ICOS','CTLA4','ENTPD1','PDCD1','TIGIT','HAVCR2','FOXP3','CD8A','CD4'),]
+
+cor_data <- cor(t(su), method = 'kendall')
+cor_data <- cor_data[levels(sue$cluster)[1:3],levels(sue$cluster)[1:3]]
+p2 <- pheatmap::pheatmap(cor_data,color = colorRampPalette(c("dodgerblue3","white","goldenrod1","darkorange2"))(100),display_numbers = T,number_color = 'red3',cluster_rows =T,cluster_cols = T,angle_col = 45)
+library(corrplot)
+corrplot(cor_data,method = 'pie' , col= colorRampPalette(c("#063264","white","#720320"))(100))
+tcell.markers <- FindAllMarkers(Tcell2,logfc.threshold = log(1.5),test.use = 'wilcox')
+tcell.top <- tcell.markers %>% group_by(cluster) %>% filter(avg_log2FC >0  & p_val < 0.05) %>% top_n(30,wt = avg_log2FC)
+markers <-  rbind(mye.top,tcell.top)
+markers <-  c(mye.top,tcell.top)
+markers <-  rbind(mye.top,tcell.top)
+table(markers$cluster)
+TFHset = list(markers[markers$cluster %in% levels(markers$cluster)[1] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[2] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[3] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[4] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[5] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[6] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[7] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[8] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[9] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[10] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[11] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[12] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[13] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[14] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[15] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[16] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[17] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[18] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[19] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[20] ,]$gene)
+names(TFHset) <-  c( "MARCO_Mac"   , 'FOLR2_Mac',
+"TREM2_Mac" ,    "C1QC_Mac"    ,  "CD1C_DC"    ,   "LAMP3_DC"     , "CLEC9A_DC"    , "CD16_Mono"     ,"CD14_CD16_Mono" ,"CD14_Mono" ,"Treg" ,
+"CD4_Naive"  ,    "CD8_Naive",      "CD8_Cyto"       ,"CD8_PreExha"  ,  "CD8_Exha"  ,     "CD8_MT"  ,       "NKT"      ,      "NK_FCGR3A"   ,   "NK_CL2"  )
+
+library(data.table)
+gene_set <- fread(file = 'D:/code/mmc3.csv',data.table  = F)
+list<- split(as.matrix(gene_set)[,1], gene_set[,2])
+
+
+library(GSVA)
+ES <- gsva(as.matrix(TCGAexpr), list)
+ES <- data.frame(t(ES), check.names=F)
+su <- data.frame(TCGAexpr[c('TREM2','FOLR2'),])
+su <- data.frame(t(su))
+su$type <- ifelse(su$TREM2 > median(su$TREM2),'TREM2_high','TREM2_low')
+su$type2 <- ifelse(su$FOLR2 > median(su$FOLR2),'FOLR2_high','FOLR2_low')
+row.names(su) <- gsub('\\.','\\-',row.names(su) )
+su <- su[,c(3:4)]
+
+tcell.markers <- FindAllMarkers(Tcell2,logfc.threshold = log(1.5),test.use = 'wilcox')
+tcell.top <- tcell.markers %>% group_by(cluster) %>% filter(avg_log2FC >0  & p_val < 0.05) %>% top_n(30,wt = avg_log2FC)
+markers <-  rbind(mye.top,tcell.top)
+markers <-  c(mye.top,tcell.top)
+markers <-  rbind(mye.top,tcell.top)
+table(markers$cluster)
+TFHset = list(markers[markers$cluster %in% levels(markers$cluster)[1] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[2] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[3] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[4] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[5] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[6] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[7] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[8] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[9] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[10] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[11] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[12] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[13] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[14] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[15] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[16] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[17] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[18] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[19] ,]$gene,
+markers[markers$cluster %in% levels(markers$cluster)[20] ,]$gene)
+names(TFHset) <-  c( "MARCO_Mac"   , 'FOLR2_Mac',
+"TREM2_Mac" ,    "C1QC_Mac"    ,  "CD1C_DC"    ,   "LAMP3_DC"     , "CLEC9A_DC"    , "CD16_Mono"     ,"CD14_CD16_Mono" ,"CD14_Mono" ,"Treg" ,
+"CD4_Naive"  ,    "CD8_Naive",      "CD8_Cyto"       ,"CD8_PreExha"  ,  "CD8_Exha"  ,     "CD8_MT"  ,       "NKT"      ,      "NK_FCGR3A"   ,   "NK_CL2"  )
+library(GSVA)
+ES <- gsva(as.matrix(TCGAexpr), TFHset)
+ES <- data.frame(t(ES), check.names=F)
